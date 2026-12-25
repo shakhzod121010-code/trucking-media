@@ -1,4 +1,11 @@
 import bpy, math, random, sys, os, mathutils
+OUT=os.path.abspath(os.environ.get('OUT','work')); os.makedirs(OUT+'/frames',exist_ok=True)
+SCENE_ID="nozone-1"
+_m=os.path.join(OUT,"scene_id.txt")
+if (open(_m).read().strip() if os.path.exists(_m) else "")!=SCENE_ID:
+    for _f in os.listdir(os.path.join(OUT,"frames")):
+        if _f.endswith(".jpg"): os.remove(os.path.join(OUT,"frames",_f))
+    open(_m,"w").write(SCENE_ID)
 V=mathutils.Vector
 def clamp(x,a=0,b=1): return max(a,min(b,x))
 def sm(a,b,t): x=clamp((t-a)/(b-a)); return x*x*(3-2*x)
@@ -90,6 +97,8 @@ for s in (-1,1):
     box(truck,head,s*0.93-0.15,s*0.93+0.15,-0.5,-0.42,1.22,1.46,0.05)
     box(truck,tail_t,s*0.85-0.16,s*0.85+0.16,-16.58,-16.5,1.02,1.3,0.02)
 for x in (-0.8,-0.4,0,0.4,0.8): box(truck,amber,x-0.05,x+0.05,-2.9,-2.78,3.98,4.05,0.015)
+sig=mat("sig","FF8A00",0.3,emit=0.2)
+box(truck,sig,1.0,1.24,-16.6,-16.52,1.34,1.62,0.02); box(truck,sig,1.2,1.27,-0.75,-0.45,1.2,1.42,0.02); box(truck,sig,1.29,1.35,-10.8,-10.4,1.5,1.68,0.02)
 # ---- red car: origin at rear bumper
 car=empty("car")
 for y in (0.85,3.5):
@@ -105,11 +114,11 @@ for s in (-1,1):
     box(car,red,s*1.02-0.09,s*1.02+0.09,2.75,2.95,1.02,1.16,0.05)
 # ---- world
 box(None,ground,-600,600,-300,900,-0.6,-0.02,0)
-box(None,asphalt,-6.3,6.3,-300,900,-0.3,0.0,0)
-for x in (-5.75,5.65): box(None,paintw,x,x+0.14,-300,900,0.0,0.006,0)
+box(None,asphalt,-7.4,12.2,-300,900,-0.3,0.0,0)
+box(None,painty,-5.65,-5.5,-300,900,0.0,0.006,0); box(None,paintw,9.2,9.35,-300,900,0.0,0.006,0)
 scroll=empty("scroll"); random.seed(5)
 for k in range(-14,56):
-    box(scroll,painty,-1.95,-1.8,k*9,k*9+3.5,0.0,0.008,0)
+    for x in (-1.92,1.78,5.48): box(scroll,paintw,x,x+0.14,k*9,k*9+3.2,0.0,0.008,0)
 def cone(r,h,m,n=10):
     vs=[(r*math.cos(2*math.pi*i/n),r*math.sin(2*math.pi*i/n),0) for i in range(n)]+[(0,0,h)]
     me=bpy.data.meshes.new("k"); me.from_pydata(vs,[],[(i,(i+1)%n,n) for i in range(n)]+[tuple(range(n))[::-1]]); me.materials.append(m); return me
@@ -119,7 +128,7 @@ trees=empty("trees")
 for k in range(-8,48):
     for side in (-1,1):
         dx,s=variants[(k+(3 if side>0 else 0))%6]
-        e=empty("t"); e.parent=trees; e.location=(side*(11+dx*2),k*18+(9 if side>0 else 0),0); e.scale=(s,s,s)
+        e=empty("t"); e.parent=trees; e.location=(dx*2+(17.5 if side>0 else -12.5),k*18+(9 if side>0 else 0),0); e.scale=(s,s,s)
         cyl(e,trunk,(0,0,0.6),0.22,1.2,"z",8,0)
         for me,z in zip(tiers,(0.9,2.1,3.3)): link("tier",me,e,(0,0,z))
 random.seed(9)
@@ -152,13 +161,24 @@ puffs=[]
 for i in range(46):
     side=1 if i%2 else -1
     o=link("puff",pm,None); puffs.append((o,i,side,random.uniform(-.3,.3),random.choice((1.25,4.85,14.9))))
-def smoke(t,start,z):
+def smoke(t,start,x,y):
     for o,i,side,dx,ax in puffs:
-        age=t-(start+i*0.03)
-        if age<0 or age>1.0: o.hide_render=True; continue
+        age=t-(start+i*0.025)
+        if age<0 or age>0.9: o.hide_render=True; continue
         o.hide_render=False
-        o.location=(side*1.3+side*age*1.2+dx, z-ax-age*5, 0.4+age*1.5)
-        r=0.25+age*0.85; o.scale=(r,r,r*0.8); o.color=(1,1,1,(1-age)**0.7)
+        o.location=(x+side*0.85+dx*0.6, y+0.7-age*5, 0.25+age*1.0)
+        r=0.16+age*0.6; o.scale=(r,r,r*0.8); o.color=(1,1,1,(1-age/0.9)**0.7)
+# blind-spot zones (metres; front = 20 ft, rear = 30 ft, left 1 lane, right 2 lanes)
+zones=[]
+for name,pts in (("front",[(-1.8,0.3),(1.75,0.3),(1.75,6.4),(-1.8,6.4)]),("left",[(-1.45,-16.5),(-1.45,-2.2),(-5.45,-5.5),(-5.45,-16.5)]),
+    ("rear",[(-1.8,-25.75),(1.75,-25.75),(1.75,-16.65),(-1.8,-16.65)]),("right",[(1.45,-16.5),(9.15,-16.5),(9.15,-7.0),(1.45,-2.0)])):
+    m=bpy.data.materials.new("z_"+name); m.use_nodes=True; n=m.node_tree; n.nodes.clear()
+    o_=n.nodes.new("ShaderNodeOutputMaterial"); mx=n.nodes.new("ShaderNodeMixShader"); t_=n.nodes.new("ShaderNodeBsdfTransparent"); em=n.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value=lin("FF0A06"); em.inputs["Strength"].default_value=1.5
+    n.links.new(t_.outputs[0],mx.inputs[1]); n.links.new(em.outputs[0],mx.inputs[2]); n.links.new(mx.outputs[0],o_.inputs["Surface"])
+    me=bpy.data.meshes.new("z"); me.from_pydata([(x,y,0.03) for x,y in pts],[],[(0,1,2,3)]); me.materials.append(m)
+    zones.append((link("zone",me,None),mx,em))
+ZT=(5.4,6.4,7.4,8.4)
 # light + sky
 w=bpy.data.worlds.new("w"); S.world=w; w.use_nodes=True; nt=w.node_tree
 bg=nt.nodes["Background"]; tc=nt.nodes.new("ShaderNodeTexCoord"); sp=nt.nodes.new("ShaderNodeSeparateXYZ"); rp=nt.nodes.new("ShaderNodeValToRGB")
@@ -179,36 +199,36 @@ def setcam(p,tgt,f):   # old coords (x, up, forward)
     P=V((p[0],p[2],p[1])); T=V((tgt[0],tgt[2],tgt[1]))
     co.location=P; co.rotation_euler=(T-P).to_track_quat("-Z","Y").to_euler(); cam.lens=f*36/1080; cam.shift_y=0.015
 def place(t):
-    sc=0; tz=0; brake=False; cx=None; cz=0; yaw=0; cb=False; fl=False; sk=None
-    if t<2.6:
-        u=t/2.6
-        cz=lerp(-13,9,sm(0,1.9,t)); cx=lerp(-3.7,0,sm(1.1,2.1,t)); yaw=0.28*math.sin(math.pi*sm(1.1,2.1,t)); sc=27*t; cb=t>2.35
-        setcam((lerp(-9,-6.5,u),lerp(8,6.5,u),-30+3*u),(-0.7,1.5,-1.5),1450)
-    elif t<4.8:
-        u=t-2.6; cx=0; cz=lerp(8.5,3.2,sm(0,2.2,u)); sc=27*2.6+27*u-4.5*u*u; brake=u>0.25; cb=True; sk=(2.95,0)
-        setcam((-10+u*0.6,2.6,17-u*0.5),(0,1.5,lerp(3.0,1.0,u/2.2)),1500)
-    elif t<8.6:
-        u=t-4.8; r=sm(0,2.8,u); cx=0; cz=4; brake=True; cb=True; fl=u>0.3
-        setcam((lerp(9,6,r),lerp(12,44,r),lerp(-30,-52,r)),(0,0,lerp(14,62,r)),1700)
-    elif t<11.0:
-        u=t-8.6; cx=0; cz=lerp(2.6,0.55,sm(0,1.9,u)); brake=True; cb=True; sc=4*u-0.8*u*u; sk=(8.6+u*0.3-1.0+1.0-0.6,0)
-        setcam((lerp(11.5,9,u/2.4),lerp(3.0,2.3,u/2.4),lerp(9.5,7.5,u/2.4)),(0,1.5,0.8),1500)
-    else:
-        u=t-11.0; sc=20*u
-        setcam((lerp(-9,-6,u/3),lerp(2.2,3.6,u/3),lerp(11,16,u/3)),(0,2.3,-5),1250)
-    near=8.6<=t<11.0
-    for tr_ in trees.children: showtree(tr_, not (near and tr_.location.x>0 and -8<tr_.location.y-sc%108<28))
-    truck.location=(0,tz,0)
-    showtree(car,cx is not None)
-    if cx is not None: car.location=(cx,cz,0); car.rotation_euler=(0,0,-yaw)
-    showtree(fields,fl)
-    m=sc%108
-    scroll.location.y=-m; trees.location.y=-m
+    tx=0; tyaw=0; cx=3.65; cz=-11; cyaw=0; cb=False; tb=False; blink=False; sc=27*t; sk=None; z=False
+    if t<2.6:      # car races up the right side and sits beside the trailer; blinker comes on
+        u=t/2.6; cz=lerp(-25,-10.5,sm(-0.5,1.7,t)); blink=t>1.1; tx=lerp(0,0.35,sm(1.9,2.6,t))
+        setcam((lerp(10.6,9.6,u),lerp(6.6,5.6,u),lerp(-35,-31,u)),(2.0,1.4,-9),1500)
+    elif t<4.8:    # truck drifts over, car brakes and swerves
+        u=t-2.6; blink=True; w=sm(0,1.0,u); tx=lerp(0.35,1.15,w); tyaw=0.03*math.sin(math.pi*sm(0,1.1,u))
+        cx=lerp(3.65,4.75,sm(0.25,0.9,u)); cyaw=0.16*math.sin(math.pi*sm(0.25,0.95,u)); cb=u>0.3
+        cz=lerp(-10.5,-15.5,sm(0.45,2.2,u)); sk=(2.95,cx,cz)
+        setcam((lerp(10.0,9.4,u/2.2),lerp(3.0,2.6,u/2.2),lerp(8.5,6.5,u/2.2)),(2.5,1.5,-6.5),1560)
+    elif t<10.0:   # from above: the four zones light up
+        u=t-4.8; r=sm(0,1.0,u); z=True; blink=True; cz=-12.2; sc=27*4.8+6*u
+        setcam((1.85,lerp(30,45,r),lerp(-26,-21.5,r)),(1.85,0,-9.6),1700)
+    elif t<11.8:   # tailgating: the mirrors are hidden behind the trailer
+        u=t-10.0; cx=0; cz=lerp(-25.5,-23.2,sm(0,1.6,u)); cb=u>1.2; tb=u>1.0; sc=27*t
+        setcam((lerp(1.7,1.1,u/1.8),lerp(2.9,2.5,u/1.8),lerp(-33.5,-31.0,u/1.8)),(0.1,1.9,-16),1350)
+    else:          # safe: car well ahead in the left lane, truck rolls on
+        u=t-11.8; cx=-3.7; cz=lerp(9,24,u/2.2); sc=27*t
+        setcam((lerp(8.6,6.8,u/2.2),lerp(2.0,3.2,u/2.2),lerp(12,16,u/2.2)),(0.2,2.2,-4),1250)
+    truck.location=(tx,0,0); truck.rotation_euler=(0,0,-tyaw)
+    showtree(car,True); car.location=(cx,cz,0); car.rotation_euler=(0,0,-cyaw); showtree(fields,False)
+    m=sc%108; scroll.location.y=-m; trees.location.y=-m
     for e,r in wheels: e.rotation_euler.x=-sc/r
-    for mm,on in ((tail_t,brake),(tail_c,cb)): mm.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value=9 if on else 0.25
-    if sk: smoke(t,sk[0],sk[1])
-    else: smoke(-99,0,0)
-S.render.engine="CYCLES"; cy=S.cycles; cy.device="CPU"; cy.samples=int(os.environ.get("SPP","12")); cy.use_denoising=True; cy.denoiser="OPENIMAGEDENOISE"
+    on=blink and (t*2.6)%1<0.55
+    for mm,v in ((tail_t,9 if tb else 0.25),(tail_c,9 if cb else 0.25),(sig,16 if on else 0.2)): mm.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value=v
+    for (o,mx,em),t0 in zip(zones,ZT):
+        k=sm(t0,t0+0.22,t); o.hide_render=not(z and k>0)
+        mx.inputs["Fac"].default_value=0.62*k; em.inputs["Strength"].default_value=0.75+3.0*max(0,1-abs(t-t0-0.15)/0.25)
+    if sk: smoke(t,*sk)
+    else: smoke(-99,0,0,0)
+S.render.engine="CYCLES"; cy=S.cycles; cy.device="CPU"; cy.samples=int(os.environ.get("SPP","20" if sys.platform=="win32" else "12")); cy.use_denoising=True; cy.denoiser="OPENIMAGEDENOISE"
 cy.max_bounces=4; cy.transparent_max_bounces=24; cy.use_adaptive_sampling=True; cy.adaptive_threshold=0.05
 S.render.resolution_x=int(os.environ.get("W","720")); S.render.resolution_y=S.render.resolution_x*16//9
 S.render.use_persistent_data=True; S.render.image_settings.file_format="JPEG"; S.render.image_settings.quality=95
@@ -220,13 +240,13 @@ if __name__=="__main__":
     import time
     a=sys.argv[1]
     if a=="test":
-        for t in (0.6,3.6,7.4,10.0,12.5):
-            s=time.time(); render(int(t*FPS),f"/home/claude/reel3/test_{t}.jpg"); print("T",t,round(time.time()-s,1),flush=True)
+        for t in [float(x) for x in os.environ.get('T','0,1.6,3.5,4.4,9.2,11,13').split(',')]:
+            s=time.time(); render(int(t*FPS),f"{OUT}/test_{t}.jpg"); print("T",t,round(time.time()-s,1),flush=True)
     else:
         start=time.time()
         for i in range(336):
-            p=f"/home/claude/reel3/frames/{i:04d}.jpg"
+            p=f"{OUT}/frames/{i:04d}.jpg"
             if os.path.exists(p): continue
             if time.time()-start>560: break
             render(i,p+".tmp.jpg"); os.rename(p+".tmp.jpg",p)
-        print("DONE",len([f for f in os.listdir("/home/claude/reel3/frames") if f.endswith(".jpg") and "tmp" not in f]))
+        print("DONE",len([f for f in os.listdir(OUT+"/frames") if f.endswith(".jpg") and "tmp" not in f]))

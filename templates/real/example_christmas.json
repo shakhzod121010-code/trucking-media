@@ -1,0 +1,10 @@
+{"voice":"af_bella","speed":0.96,"lead":0.12,"tail":1.6,"lines":[
+{"say":"Not everyone gets to be *home* for *Christmas*.","gap":0.35,"clips":[["5266051",3.25,0.5,0.36,1.0,1.04,0.75,1,0.05,1.35]]},
+{"say":"While families sit down to dinner,","gap":0.1,"clips":[["6210387",1,0.5,0.5,1.0,1.07,0.9,1]]},
+{"say":"thousands of truck drivers are still *out there*.","gap":0.3,"clips":[["5266052",2.0,0.38,0.30,1.0,1.04,0.55,1,0.04,1.35]]},
+{"say":"Through the *snow*. Through the *dark*. Miles from their own table.","gap":0.45,"clips":[["29908893",2,0.5,0.5,1.0,1.06,1,1],["35064512",22,0.5,0.5,1.12,1.2,1,2.1,0,1.25]]},
+{"say":"Truckers move nearly *three-quarters* of America's freight.","gap":0.35,"note":"Source: American Trucking Associations","clips":[["18749847",88,0.55,0.52,1.0,1.08,1.2,1],["31885444",1,0.35,0.55,1.0,1.03,1,1]]},
+{"say":"The food on your table. The gifts under your tree. Chances are, a *truck* brought it.","gap":0.45,"clips":[["32536402",1.0,0.19,0.24,1.0,1.05,1,1,0.03],["6210387",6,0.5,0.5,1.08,1.14,0.9,1],["29089174",14.5,0.55,0.5,1.0,1.03,0.8,1.3,0.04]]},
+{"say":"So if you know a driver, *send* them this. And say *thank you*.","gap":0.5,"clips":[["33870727",1,0.5,0.5,1.0,1.05,0.9,1.4],["17899033",3.5,0.55,0.60,1.0,1.03,0.8,1]]},
+{"say":"Merry *Christmas*, drivers.","gap":0.1,"clips":[["18749847",70,0.5,0.5,1.0,1.08,1,1]]}
+]}

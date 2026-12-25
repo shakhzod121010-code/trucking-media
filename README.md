@@ -22,3 +22,12 @@ Copy them to a work folder and change the story; do not repeat a topic listed in
 - templates/brake/ = the brake video (scene, post, base), about 10-15 s a frame on 2 CPU cores. Best starting point for cloud runs.
 - The no-zone scene takes about 35 s a frame on CPU, so it is GPU only.
 - Cloud runs: work in a copy outside templates/ and save finished stories in their own folder under templates/, so templates/scene.py stays as it is.
+
+## Real-footage reels (preferred style from 2026-12-25)
+The owner rejected the 3D videos as cartoonish. Use real footage, a female voice (Kokoro af_bella) and at least 20 s.
+    pip install --break-system-packages kokoro-onnx soundfile opencv-python-headless pillow numpy
+    voice files: kokoro-v1.0.onnx and voices-v1.0.bin from github.com/thewh1teagle/kokoro-onnx releases, model-files-v1.0
+    python3 templates/real/make_reel.py spec.json CLIPS_DIR VOICE_DIR out.mp4   (example: templates/real/example_christmas.json)
+Clips: Pexels licence. Find pages with WebSearch, get the videos.pexels.com link with WebFetch, download that file. Do not commit raw clips.
+Look at every clip before using it: real US trucks, no visible brand as the subject, nobody shown in a bad light.
+3D is only for diagrams.

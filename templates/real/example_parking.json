@@ -1,0 +1,181 @@
+{
+ "voice": "af_bella",
+ "speed": 1.06,
+ "lead": 0.12,
+ "tail": 0.9,
+ "lines": [
+  {
+   "say": "Every night, truck drivers *fight* for one thing. A place to *sleep*.",
+   "gap": 0.3,
+   "clips": [
+    [
+     "34479231",
+     2.6,
+     0.5,
+     0.5,
+     1,
+     1.05,
+     1,
+     1,
+     0.03
+    ],
+    [
+     "31885444",
+     4.2,
+     0.42,
+     0.48,
+     1,
+     1.05,
+     1,
+     1.1
+    ]
+   ]
+  },
+  {
+   "say": "America has about {three and a half million|3.5 million} truck drivers. But only about {three hundred thirteen thousand|313,000} truck parking spaces.",
+   "gap": 0.3,
+   "clips": [
+    [
+     "18749847",
+     32,
+     0.4,
+     0.42,
+     1,
+     1.05,
+     1,
+     1,
+     0,
+     1.35
+    ],
+    [
+     "31130648",
+     10.5,
+     0.38,
+     0.34,
+     1,
+     1.05,
+     1,
+     1,
+     0.03
+    ],
+    [
+     "18372575",
+     0.8,
+     0.3,
+     0.4,
+     1,
+     1.05,
+     1,
+     1.4
+    ]
+   ],
+   "note": "Source: ATA and OOIDA"
+  },
+  {
+   "say": "That's one space for every {eleven|11} *drivers*.",
+   "gap": 0.3,
+   "clips": [
+    [
+     "18372583",
+     0.4,
+     0.6,
+     0.55,
+     1,
+     1.05,
+     1,
+     1
+    ]
+   ],
+   "note": "Source: ATA and OOIDA"
+  },
+  {
+   "say": "Drivers lose about {fifty-six minutes|56 minutes} of driving time a day, because parking is so hard to find.",
+   "gap": 0.3,
+   "clips": [
+    [
+     "34479230",
+     0.1,
+     0.5,
+     0.5,
+     1,
+     1.05,
+     1,
+     1,
+     0.03
+    ],
+    [
+     "5266051",
+     2.6,
+     0.48,
+     0.4,
+     1,
+     1.05,
+     1,
+     1,
+     0,
+     1.4
+    ]
+   ],
+   "note": "Source: ATRI"
+  },
+  {
+   "say": "That's around {fifty-six hundred dollars|$5,600} a year in lost pay.",
+   "gap": 0.35,
+   "clips": [
+    [
+     "33870727",
+     8.6,
+     0.5,
+     0.5,
+     1,
+     1.05,
+     1,
+     1
+    ]
+   ],
+   "note": "Source: ATRI"
+  },
+  {
+   "say": "So when you see a truck parked on a ramp, *remember*. They may have had nowhere else to go.",
+   "gap": 0.35,
+   "clips": [
+    [
+     "29059436",
+     36.5,
+     0.32,
+     0.36,
+     1,
+     1.05,
+     1,
+     1.2
+    ],
+    [
+     "18749847",
+     84,
+     0.45,
+     0.5,
+     1,
+     1.05,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "say": "*Share* this if drivers deserve better.",
+   "gap": 0.1,
+   "clips": [
+    [
+     "34587727",
+     3.6,
+     0.52,
+     0.52,
+     1,
+     1.05,
+     1,
+     1
+    ]
+   ]
+  }
+ ]
+}

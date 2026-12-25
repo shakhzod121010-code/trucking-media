@@ -1,0 +1,156 @@
+{
+ "voice": "af_bella",
+ "speed": 0.98,
+ "lead": 0.12,
+ "tail": 1.3,
+ "lines": [
+  {
+   "say": "Diesel just dropped almost {twenty-three|23} *cents*. In one week.",
+   "gap": 0.3,
+   "clips": [
+    [
+     "15556121",
+     0.5,
+     0.62,
+     0.6,
+     1,
+     1.05,
+     1,
+     1,
+     0,
+     1.25
+    ]
+   ],
+   "note": "Source: U.S. EIA, week of Dec. 21, 2026"
+  },
+  {
+   "say": "The national average is now {four seventy-nine|$4.79} a gallon.",
+   "gap": 0.3,
+   "clips": [
+    [
+     "18370431",
+     7.5,
+     0.82,
+     0.8,
+     1,
+     1.05,
+     1,
+     1
+    ],
+    [
+     "6571503",
+     6.2,
+     0.72,
+     0.77,
+     1,
+     1.05,
+     1,
+     1,
+     0.03
+    ]
+   ],
+   "note": "Source: U.S. EIA, week of Dec. 21, 2026"
+  },
+  {
+   "say": "Before that, it sat above *five dollars* for nearly six months.",
+   "gap": 0.35,
+   "clips": [
+    [
+     "30116749",
+     8,
+     0.42,
+     0.4,
+     1,
+     1.05,
+     1,
+     1
+    ],
+    [
+     "32536402",
+     2.4,
+     0.33,
+     0.4,
+     1,
+     1.05,
+     1,
+     1,
+     0.03
+    ]
+   ],
+   "note": "Source: U.S. EIA, week of Dec. 21, 2026"
+  },
+  {
+   "say": "The biggest drop? The *Gulf Coast*. Down more than {twenty-seven|27} cents.",
+   "gap": 0.35,
+   "clips": [
+    [
+     "10386901",
+     2,
+     0.4,
+     0.55,
+     1,
+     1.05,
+     1,
+     1.3
+    ],
+    [
+     "29089174",
+     14.0,
+     0.42,
+     0.5,
+     1,
+     1.05,
+     1,
+     1,
+     0.03
+    ]
+   ],
+   "note": "Source: U.S. EIA, week of Dec. 21, 2026"
+  },
+  {
+   "say": "On a {hundred and fifty|150} gallon fill, that average drop saves you about {thirty-four dollars|$34}.",
+   "gap": 0.4,
+   "clips": [
+    [
+     "17899033",
+     1.4,
+     0.6,
+     0.66,
+     1,
+     1.05,
+     1,
+     1,
+     0.02
+    ]
+   ],
+   "note": "150 gallons x 22.9 cents"
+  },
+  {
+   "say": "What are you paying today? Tell us. And *follow* for daily diesel news.",
+   "gap": 0.1,
+   "clips": [
+    [
+     "31130648",
+     20.3,
+     0.33,
+     0.25,
+     1,
+     1.05,
+     1,
+     1,
+     0.03
+    ],
+    [
+     "20654630",
+     2,
+     0.5,
+     0.5,
+     1,
+     1.05,
+     1,
+     1.2
+    ]
+   ]
+  }
+ ]
+}

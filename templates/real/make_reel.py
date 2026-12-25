@@ -1,6 +1,6 @@
 # Real-footage reel: python3 make_reel.py spec.json clips_dir voice_dir out.mp4
 # spec: {"voice","speed","source_note",[line,...]}; line: {"say","gap","clips":[[id,start,cx0,cx1,zoom0,zoom1,speed,weight],...],"note"?}
-# *word* in "say" is shown in yellow. cx = horizontal centre of the 9:16 crop, 0..1.
+# *word* in "say" is shown in yellow. shown|spoken_words reads a figure aloud differently (e.g. $4.79|four_seventy-nine). cx = horizontal centre of the 9:16 crop, 0..1.
 import sys, json, subprocess, os, math, re
 import numpy as np, cv2, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -15,12 +15,13 @@ def trim(a):
     i=np.where(np.abs(a)>0.012)[0]; return a[max(0,i[0]-600):i[-1]+1800]
 for L in spec["lines"]:
     t0=T if scenes else 0
-    for sent in re.findall(r"[^.!?]+[.!?]*",L["say"]):
+    for sent in re.split(r"(?<=[.!?])\s+",L["say"]):
         sent=sent.strip()
         if not re.search("[A-Za-z0-9]",sent): continue
-        a,sr=k.create(sent.replace("*",""),voice=spec["voice"],speed=L.get("speed",spec.get("speed",1.0)),lang="en-us")
+        toks=sent.split(); spoken=" ".join(w.split("|")[-1].replace("_"," ") for w in toks).replace("*","")
+        a,sr=k.create(spoken,voice=spec["voice"],speed=L.get("speed",spec.get("speed",1.0)),lang="en-us")
         a=trim(a); n=int(len(a)*SR/sr); a=np.interp(np.linspace(0,len(a)-1,n),np.arange(len(a)),a); voice.append((T,a))
-        words=sent.split(); cost=[len(w.strip("*.,!?"))+2+(4 if w[-1] in ",;" else 0) for w in words]; tot=sum(cost); u=T; ch=[]; cs=T
+        words=[w.split("|")[0]+(w[-1] if "|" in w and w[-1] in ",.!?;" else "") for w in toks]; cost=[len(t.split("|")[-1].strip("*.,!?"))+2+(4 if t[-1] in ",;" else 0) for t in toks]; tot=sum(cost); u=T; ch=[]; cs=T
         for i,w in enumerate(words):
             ch.append(w); u+=cost[i]/tot*n/SR
             if len(" ".join(ch).replace("*",""))>=15 or len(ch)==4 or w[-1] in ",.!?" or i==len(words)-1:
@@ -86,6 +87,13 @@ def caption(im,t):
             if z<1: q=lay.resize((int(W*z),int(300*z)),Image.LANCZOS); lay=Image.new("RGBA",(W,300),(0,0,0,0)); lay.paste(q,((W-q.width)//2,(300-q.height)//2))
             im.paste(lay,(0,1140),lay)
     return im
+# "big": [[text,size,"w"|"y"],...] = large figure card above the picture for the whole line
+def card(im,rows):
+    hs=[int(sz*1.25) for _,sz,_ in rows]; top=520; box=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(box)
+    wd=max(font(sz,"ExtraBold").getlength(tx) for tx,sz,_ in rows)+100
+    d.rounded_rectangle(((W-wd)/2,top-30,(W+wd)/2,top+sum(hs)+30),36,fill=(10,12,16,175)); y=top
+    for (tx,sz,c),h in zip(rows,hs): d.text((540,y+h/2),tx,font=font(sz,"ExtraBold"),fill=(255,206,64) if c=="y" else (255,255,255),anchor="mm"); y+=h
+    im.paste(box,(0,0),box)
 enc=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i","/tmp/vo.wav","-i","/tmp/bg.wav","-filter_complex",
  "[1:a]highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=1.6[v];[2:a]volume=0.8[b];[v][b]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]",
  "-map","0:v","-map","[a]","-c:v","libx264","-preset","veryfast","-crf","23","-maxrate","7M","-bufsize","14M","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart","-t",f"{DUR:.3f}",OUT],stdin=subprocess.PIPE)
@@ -96,13 +104,15 @@ for s,(a,b,c,noteT) in enumerate(shots):
         raw=p.stdout.read(ow*oh*3)
         if len(raw)==ow*oh*3: last=np.frombuffer(raw,np.uint8).reshape(oh,ow,3)
         elif i<m-3: print("WARNING clip too short",c[0],i,m)
-        u=i/max(1,m-1); z=c[4]+(c[5]-c[4])*u; cw,chh=W*1.1/z,H*1.1/z; cx=np.clip((c[2]+(c[3]-c[2])*u)*ow,cw/2,ow-cw/2); cy=oh/2
+        u=i/max(1,m-1); z=c[4]+(c[5]-c[4])*u; cw,chh=W*1.1/z,H*1.1/z; cx=np.clip((c[2]+(c[3]-c[2])*u)*ow,cw/2,ow-cw/2); cy=np.clip((c[10] if len(c)>10 else 0.5)*oh,chh/2,oh-chh/2)
         M=np.float32([[W/cw,0,-(cx-cw/2)*W/cw],[0,H/chh,-(cy-chh/2)*H/chh]]); fr=cv2.warpAffine(last,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
         fr=cv2.LUT(fr,lut) if False else np.stack([lut[0,:,q][fr[...,q]] for q in range(3)],-1)
         t=f_/FPS; g=fr.astype(np.float32); G=c[9] if len(c)>9 else 1; g=(255*(g/255)**(1/G) if G!=1 else g)*vig*low+grain[f_%6]; g*=min(1,(DUR-t)/0.7)
         im=Image.fromarray(g.clip(0,255).astype(np.uint8)); im=caption(im,t); d=ImageDraw.Draw(im)
-        if noteT: d.text((540,1465),noteT,font=font(30,"Medium"),fill=(225,225,225),anchor="mm",stroke_width=2,stroke_fill=(0,0,0))
-        d.text((540,300),"@trucking_news_today",font=font(30,"Medium"),fill=(235,235,235),anchor="mm",stroke_width=1,stroke_fill=(40,40,40))
+        big=next((L.get("big") for x0,x1,L in scenes if x0<=t<x1),None)
+        if big: card(im,big)
+        if noteT: d.text((540,1465),noteT,font=font(36,"SemiBold"),fill=(245,245,245),anchor="mm",stroke_width=3,stroke_fill=(0,0,0))
+        d.text((540,300),"@trucking_news_today",font=font(38,"SemiBold"),fill=(255,255,255),anchor="mm",stroke_width=3,stroke_fill=(20,20,20))
         enc.stdin.write(im.tobytes()); f_+=1
     p.kill()
 enc.stdin.close(); assert enc.wait()==0

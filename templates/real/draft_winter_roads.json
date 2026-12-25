@@ -1,0 +1,300 @@
+{
+ "voice": "af_bella",
+ "speed": 1.0,
+ "lead": 0.08,
+ "tail": 0.6,
+ "lines": [
+  {
+   "say": "A *wet* road can *double* your stopping distance.",
+   "big": [
+    [
+     "WET ROAD?",
+     130,
+     "w"
+    ],
+    [
+     "2x stopping distance",
+     78,
+     "y"
+    ]
+   ],
+   "clips": [
+    [
+     "11006009",
+     1,
+     0.36,
+     0.36,
+     1.45,
+     1.6,
+     1,
+     1,
+     0,
+     0.92,
+     0.72
+    ]
+   ],
+   "gap": 0.22,
+   "note": "Source: FMCSA Model CDL Manual"
+  },
+  {
+   "say": "So slow down by about a *third*. At *55*, that's roughly *35*.",
+   "big": [
+    [
+     "55 \u2192 35 mph",
+     130,
+     "y"
+    ],
+    [
+     "on a wet road",
+     60,
+     "w"
+    ]
+   ],
+   "clips": [
+    [
+     "11006009",
+     13,
+     0.45,
+     0.45,
+     1.35,
+     1.45,
+     1,
+     1,
+     0,
+     0.92,
+     0.7
+    ],
+    [
+     "34776134",
+     3,
+     0.5,
+     0.5,
+     1.15,
+     1.22,
+     1,
+     1,
+     0,
+     1.0
+    ]
+   ],
+   "gap": 0.22,
+   "note": "Source: FMCSA Model CDL Manual"
+  },
+  {
+   "say": "On packed *snow*, cut your speed by *half* or more.",
+   "big": [
+    [
+     "PACKED SNOW",
+     110,
+     "w"
+    ],
+    [
+     "half speed or less",
+     80,
+     "y"
+    ]
+   ],
+   "clips": [
+    [
+     "10859936",
+     2,
+     0.5,
+     0.5,
+     1.1,
+     1.2,
+     1,
+     1,
+     0,
+     0.95
+    ],
+    [
+     "29908893",
+     2,
+     0.5,
+     0.5,
+     1.15,
+     1.3,
+     1,
+     1,
+     0,
+     0.95
+    ]
+   ],
+   "gap": 0.22,
+   "note": "Source: FMCSA Model CDL Manual"
+  },
+  {
+   "say": "On *ice*, crawl. And stop driving as soon as you *safely* can.",
+   "big": [
+    [
+     "ICE: CRAWL",
+     120,
+     "w"
+    ],
+    [
+     "stop when it's safe",
+     74,
+     "y"
+    ]
+   ],
+   "clips": [
+    [
+     "30157068",
+     2,
+     0.5,
+     0.5,
+     1.0,
+     1.08,
+     1,
+     1,
+     0,
+     1.1
+    ],
+    [
+     "35180062",
+     5,
+     0.5,
+     0.5,
+     1.05,
+     1.12,
+     1,
+     1,
+     0,
+     1.35
+    ]
+   ],
+   "gap": 0.22,
+   "note": "Source: FMCSA Model CDL Manual"
+  },
+  {
+   "say": "Below freezing, and the road just looks *wet*? Watch out for *black ice*.",
+   "big": [
+    [
+     "BLACK ICE",
+     140,
+     "y"
+    ],
+    [
+     "looks like a wet road",
+     66,
+     "w"
+    ]
+   ],
+   "clips": [
+    [
+     "11006009",
+     37,
+     0.5,
+     0.5,
+     1.4,
+     1.5,
+     1,
+     1,
+     0,
+     0.9,
+     0.7
+    ],
+    [
+     "34776134",
+     22,
+     0.5,
+     0.5,
+     1.25,
+     1.4,
+     1,
+     1,
+     0,
+     1.0
+    ]
+   ],
+   "gap": 0.22,
+   "note": "Source: FMCSA Model CDL Manual"
+  },
+  {
+   "say": "Parked somewhere safe? Feel your *mirror*. Ice on it means the road may be icing too.",
+   "big": [
+    [
+     "QUICK CHECK",
+     100,
+     "w"
+    ],
+    [
+     "ice on your mirror?",
+     74,
+     "y"
+    ]
+   ],
+   "clips": [
+    [
+     "19555153",
+     1,
+     0.5,
+     0.5,
+     1.05,
+     1.15,
+     1,
+     1,
+     0,
+     1.0
+    ],
+    [
+     "15317963",
+     1,
+     0.5,
+     0.5,
+     1.0,
+     1.08,
+     1,
+     1,
+     0,
+     1.05
+    ],
+    [
+     "19555153",
+     6,
+     0.45,
+     0.45,
+     1.45,
+     1.55,
+     1,
+     1,
+     0,
+     1.0
+    ]
+   ],
+   "gap": 0.3,
+   "note": "Source: FMCSA Model CDL Manual"
+  },
+  {
+   "say": "*Send* this to a driver heading north.",
+   "big": [
+    [
+     "SEND THIS",
+     120,
+     "y"
+    ],
+    [
+     "to a driver heading north",
+     64,
+     "w"
+    ]
+   ],
+   "clips": [
+    [
+     "35815439",
+     8,
+     0.5,
+     0.5,
+     1.05,
+     1.15,
+     1,
+     1,
+     0,
+     1.0
+    ]
+   ],
+   "gap": 0.22,
+   "note": null
+  }
+ ]
+}

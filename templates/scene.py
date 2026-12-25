@@ -1,5 +1,4 @@
 import bpy, math, random, sys, os, mathutils
-OUT=os.path.abspath(os.environ.get('OUT','work')); os.makedirs(OUT+'/frames',exist_ok=True)
 V=mathutils.Vector
 def clamp(x,a=0,b=1): return max(a,min(b,x))
 def sm(a,b,t): x=clamp((t-a)/(b-a)); return x*x*(3-2*x)
@@ -222,12 +221,12 @@ if __name__=="__main__":
     a=sys.argv[1]
     if a=="test":
         for t in (0.6,3.6,7.4,10.0,12.5):
-            s=time.time(); render(int(t*FPS),f"{OUT}/test_{t}.jpg"); print("T",t,round(time.time()-s,1),flush=True)
+            s=time.time(); render(int(t*FPS),f"/home/claude/reel3/test_{t}.jpg"); print("T",t,round(time.time()-s,1),flush=True)
     else:
         start=time.time()
         for i in range(336):
-            p=f"{OUT}/frames/{i:04d}.jpg"
+            p=f"/home/claude/reel3/frames/{i:04d}.jpg"
             if os.path.exists(p): continue
             if time.time()-start>560: break
             render(i,p+".tmp.jpg"); os.rename(p+".tmp.jpg",p)
-        print("DONE",len([f for f in os.listdir(OUT+"/frames") if f.endswith(".jpg") and "tmp" not in f]))
+        print("DONE",len([f for f in os.listdir("/home/claude/reel3/frames") if f.endswith(".jpg") and "tmp" not in f]))

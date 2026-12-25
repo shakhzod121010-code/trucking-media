@@ -88,7 +88,7 @@ def caption(im,t):
     return im
 enc=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i","/tmp/vo.wav","-i","/tmp/bg.wav","-filter_complex",
  "[1:a]highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=1.6[v];[2:a]volume=0.8[b];[v][b]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]",
- "-map","0:v","-map","[a]","-c:v","libx264","-preset","veryfast","-crf","21","-maxrate","12M","-bufsize","24M","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart","-t",f"{DUR:.3f}",OUT],stdin=subprocess.PIPE)
+ "-map","0:v","-map","[a]","-c:v","libx264","-preset","veryfast","-crf","23","-maxrate","7M","-bufsize","14M","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart","-t",f"{DUR:.3f}",OUT],stdin=subprocess.PIPE)
 N=int(DUR*FPS); f_=0
 for s,(a,b,c,noteT) in enumerate(shots):
     end=N if s==len(shots)-1 else int(round(b*FPS)); p,ow,oh=reader(c,(end-f_)/FPS); last=None; m=end-f_

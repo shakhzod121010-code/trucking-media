@@ -31,3 +31,9 @@ The owner rejected the 3D videos as cartoonish. Use real footage, a female voice
 Clips: Pexels licence. Find pages with WebSearch, get the videos.pexels.com link with WebFetch, download that file. Do not commit raw clips.
 Look at every clip before using it: real US trucks, no visible brand as the subject, nobody shown in a bad light.
 3D is only for diagrams.
+
+## Daily queue (5 Reels a day)
+- The prepare task fills the queue to 5; the posting task publishes one Reel every 4 hours.
+- Finished videos live only on the branch `queue`, never on main (they would make the repo too large). `queue` holds queue.json plus the mp4 files that are not posted yet, as ONE commit that is replaced with a forced push. Never force-push any other branch.
+- queue.json: {"items":[{"file","topic","kind","caption","source","clips","scores","expires"}]} in posting order. `expires` is an ISO time after which the video must not be posted (news: 30 hours after the article; evergreen: null).
+- After posting: the item leaves the queue and goes to history.md on main.

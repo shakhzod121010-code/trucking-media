@@ -46,7 +46,7 @@ def put(d,x,y,s,size,col=WH,w="Black",st=10):
 def cap(d,y,lines,t0,t,size,cols):
     for i,s in enumerate(lines):
         a=t-t0-i*0.14
-        if a>=0: put(d,540,y+i*size*1.12,s,size*(1+0.18*max(0,1-a/0.18)),cols[i])
+        if a>=0: put(d,540,y+i*size*1.12,s,min(size*(1+0.18*max(0,1-a/0.18)),size*990/F(size).getlength(s)),cols[i])
 def frame(t):
     im=Image.fromarray(shot(t)); d=ImageDraw.Draw(im)
     if t<2.6: cap(d,390,["THE DRIVER","CAN'T SEE THIS CAR"],-1,t,96,[WH,R])

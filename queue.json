@@ -1,0 +1,115 @@
+{
+ "items": [
+  {
+   "file": "clock.mp4",
+   "topic": "The 14-hour clock and 11-hour driving limit",
+   "kind": "fact",
+   "caption": "⏱️ A truck driver can't just drive all day. It's against the law.\n\n14 hours on the clock. Only 11 of them driving. And the clock keeps running in traffic and at the dock.\nSource: FMCSA hours-of-service rules\n\n📲 Send this to someone waiting on a truck.\n\n#hoursofservice #truckdrivers #trucking #dispatch #truckerlife",
+   "source": "FMCSA hours of service",
+   "clips": [
+    "17367068",
+    "17899033",
+    "18380253",
+    "18749847",
+    "29089174",
+    "31885444",
+    "32536402",
+    "35210503",
+    "35210505",
+    "6571503",
+    "7033607"
+   ],
+   "scores": {
+    "real": 9,
+    "first2s": 8,
+    "match": 8,
+    "captions": 8,
+    "pacing": 8,
+    "facts": 9
+   },
+   "expires": null
+  },
+  {
+   "file": "fleets.mp4",
+   "topic": "9 of 10 US trucking companies run 10 trucks or fewer",
+   "kind": "surprising fact",
+   "caption": "🚛 Think trucking is all giant fleets? Think again.\n\nThe U.S. has almost 580,000 carriers with at least one tractor. 91.5% of them run 10 trucks or fewer.\nSource: ATA, U.S. DOT data (June 2025)\n\n📲 Send this to a small fleet owner.\n\n#trucking #owneroperator #smallfleet #truckdrivers #truckingbusiness",
+   "source": "https://www.trucking.org/economics-and-industry-data",
+   "clips": [
+    "18369538",
+    "18370456",
+    "18372575",
+    "18372583",
+    "18749847",
+    "20654627",
+    "30116749",
+    "35210505",
+    "9338498"
+   ],
+   "scores": {
+    "real": 9,
+    "first2s": 8,
+    "match": 9,
+    "captions": 8,
+    "pacing": 8,
+    "facts": 9
+   },
+   "expires": null
+  },
+  {
+   "file": "perdiem.mp4",
+   "topic": "Truck driver per diem: $80 a day IRS meal rate",
+   "kind": "money tip",
+   "caption": "💵 Owner-operator? Your nights on the road can lower your taxes.\n\nThe IRS meal rate for truckers is $80 a day (lower 48), and drivers under DOT hours-of-service rules can deduct 80% of it. You need a tax home and overnight trips; company W-2 drivers generally can't claim it.\nSource: IRS Publication 463\n\n📲 Send this to an owner-operator before tax season. Check your own case with a tax pro.\n\n#owneroperator #trucking #perdiem #truckdrivers #trucktaxes",
+   "source": "https://www.irs.gov/publications/p463",
+   "clips": [
+    "20654636",
+    "18370456",
+    "18370443",
+    "18372575",
+    "30116749",
+    "18370454",
+    "18372583",
+    "20654638",
+    "18370448",
+    "20654627",
+    "35210505",
+    "18749847"
+   ],
+   "scores": {
+    "real": 8,
+    "first2s": 8,
+    "match": 8,
+    "captions": 8,
+    "pacing": 8,
+    "facts": 9
+   },
+   "expires": null
+  },
+  {
+   "file": "interstate.mp4",
+   "topic": "Interstate: 1% of public roads, 26% of all miles driven (70th year)",
+   "kind": "surprising fact",
+   "caption": "🛣️ 1% of America's roads carry more than a quarter of all the driving.\n\nThe Interstate is about 49,000 miles and carried 26% of all vehicle miles in 2024. The law that built it was signed in 1956.\nSource: FHWA, Our Nation's Highways 2026\n\n📲 Follow for more trucking facts, and send this to a driver.\n\n#trucking #interstate #truckdrivers #truckerlife #highway",
+   "source": "https://www.fhwa.dot.gov/policyinformation/pubs/our_nations_highways_2026/roads.cfm",
+   "clips": [
+    "36460239",
+    "30116749",
+    "36460238",
+    "18749847",
+    "36460241",
+    "9316892",
+    "9316885"
+   ],
+   "scores": {
+    "real": 8,
+    "first2s": 8,
+    "match": 8,
+    "captions": 8,
+    "pacing": 8,
+    "facts": 9
+   },
+   "expires": "2026-12-31T23:00:00-05:00"
+  }
+ ]
+}

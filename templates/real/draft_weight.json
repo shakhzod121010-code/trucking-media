@@ -1,0 +1,271 @@
+{
+"voice": "af_bella",
+"speed": 1.06,
+"lead": 0.1,
+"tail": 1.0,
+"lines": [
+{
+"say": "Why can't this truck just load *more*?",
+"gap": 0.25,
+"big": [
+[
+"MAX WEIGHT?",
+120,
+"w"
+],
+[
+"80,000 lb",
+110,
+"y"
+]
+],
+"clips": [
+[
+"9338498",
+2.6,
+0.36,
+0.44,
+1.65,
+1.72,
+1,
+1,
+0,
+1.12,
+0.68
+]
+]
+},
+{
+"say": "On the Interstate, the federal limit is {eighty thousand|80,000} pounds.",
+"gap": 0.15,
+"big": [
+[
+"80,000 LB",
+150,
+"y"
+],
+[
+"federal Interstate limit",
+60,
+"w"
+]
+],
+"note": "Source: 23 CFR 658.17 (FHWA)",
+"clips": [
+[
+"20654627",
+46.5,
+0.5,
+0.5,
+1.15,
+1.25,
+1,
+1,
+0,
+1.15
+],
+[
+"9338498",
+12,
+0.54,
+0.57,
+1.3,
+1.36,
+1,
+1,
+0,
+1.1,
+0.62
+]
+]
+},
+{
+"say": "Truck, trailer and load, *all together*.",
+"gap": 0.25,
+"note": "Source: 23 CFR 658.17 (FHWA)",
+"clips": [
+[
+"9338498",
+30,
+0.5,
+0.5,
+1.2,
+1.3,
+1,
+1,
+0,
+1.1,
+0.6
+]
+]
+},
+{
+"say": "And you can't pile it just *anywhere*.",
+"gap": 0.25,
+"clips": [
+[
+"20654638",
+2.2,
+0.72,
+0.74,
+1.1,
+1.2,
+1,
+1,
+0,
+1.15
+]
+]
+},
+{
+"say": "A single axle tops out at {twenty thousand|20,000} pounds.",
+"gap": 0.2,
+"note": "Source: 23 CFR 658.17 (FHWA)",
+"clips": [
+[
+"35210503",
+1.9,
+0.34,
+0.62,
+2.35,
+2.35,
+0.45,
+1,
+0,
+1,
+0.755
+]
+],
+"big": [
+[
+"SINGLE AXLE",
+100,
+"w"
+],
+[
+"20,000 lb max",
+100,
+"y"
+]
+]
+},
+{
+"say": "A tandem, two axles close together, at {thirty four thousand|34,000}.",
+"gap": 0.25,
+"big": [
+[
+"TANDEM",
+120,
+"w"
+],
+[
+"34,000 lb max",
+100,
+"y"
+]
+],
+"note": "Source: 23 CFR 658.17 (FHWA)",
+"clips": [
+[
+"35210503",
+9.5,
+0.6,
+0.62,
+1.3,
+1.36,
+1,
+1,
+0,
+1,
+0.62
+],
+[
+"35210503",
+13,
+0.58,
+0.6,
+1.25,
+1.32,
+1,
+1,
+0,
+1,
+0.62
+]
+]
+},
+{
+"say": "So you can be *under* {eighty thousand|80,000} total, and still be over on *one set of axles*.",
+"gap": 0.25,
+"big": [
+[
+"UNDER 80K?",
+120,
+"w"
+],
+[
+"you can still be over",
+70,
+"y"
+]
+],
+"clips": [
+[
+"18749847",
+62,
+0.5,
+0.5,
+1.1,
+1.2,
+1,
+1,
+0,
+1.25
+],
+[
+"20654638",
+3.4,
+0.42,
+0.42,
+1.1,
+1.2,
+1,
+1,
+0,
+1.15
+],
+[
+"9338498",
+40,
+0.42,
+0.48,
+1.5,
+1.58,
+1,
+1,
+0,
+1.1,
+0.64
+]
+]
+},
+{
+"say": "*Send* this to a new driver before their first scale.",
+"gap": 0.1,
+"clips": [
+[
+"18749847",
+72,
+0.5,
+0.5,
+1.05,
+1.15,
+1,
+1,
+0,
+1.25
+]
+]
+}
+]
+}

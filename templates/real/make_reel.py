@@ -111,8 +111,9 @@ for s,(a,b,c,noteT) in enumerate(shots):
         M=np.float32([[W/cw,0,-(cx-cw/2)*W/cw],[0,H/chh,-(cy-chh/2)*H/chh]]); fr=cv2.warpAffine(last,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
         fr=cv2.LUT(fr,lut) if False else np.stack([lut[0,:,q][fr[...,q]] for q in range(3)],-1)
         t=f_/FPS; g=fr.astype(np.float32); G=c[9] if len(c)>9 else 1; g=(255*(g/255)**(1/G) if G!=1 else g)*vig*low+grain[f_%6]; g*=min(1,(DUR-t)/0.7)
-        im=Image.fromarray(g.clip(0,255).astype(np.uint8)); im=caption(im,t); d=ImageDraw.Draw(im)
-        big=next((L.get("big") for x0,x1,L in scenes if x0<=t<x1),None)
+        im=Image.fromarray(g.clip(0,255).astype(np.uint8)); to=(f_+0.5)/FPS  # overlays switch on the same frame as the (rounded) cut
+        im=caption(im,to); d=ImageDraw.Draw(im)
+        big=next((L.get("big") for x0,x1,L in scenes if x0<=to<x1),None)
         if big: card(im,big)
         if noteT: strip(im,1470,noteT,34 if len(noteT)<48 else 32)
         strip(im,300,"@trucking_news_today",36)

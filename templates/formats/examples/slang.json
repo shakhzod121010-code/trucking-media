@@ -1,0 +1,363 @@
+{
+ "style": "western",
+ "speed": 1.02,
+ "chunk": [
+  13,
+  3
+ ],
+ "lines": [
+  {
+   "say": "If a trucker says there's an *alligator* on the road... he doesn't mean *this* guy.",
+   "gap": 0.15,
+   "clips": [
+    {
+     "id": "28635280",
+     "t": 0.2,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.15
+     ],
+     "g": 1,
+     "cy": 0.5
+    }
+   ],
+   "big": [
+    "*ALLIGATOR?*"
+   ],
+   "sfx": [
+    [
+     "scratch",
+     3.1
+    ]
+   ],
+   "capy": 1530
+  },
+  {
+   "say": "He means a strip of *blown* *tire*. And yes, it can *bite*.",
+   "gap": 0.25,
+   "clips": [
+    {
+     "id": "34479229",
+     "t": 7.5,
+     "cx": [
+      0.45,
+      0.35
+     ],
+     "w": 1,
+     "z": [
+      1.3,
+      1.35
+     ],
+     "g": 1,
+     "cy": 0.6
+    }
+   ],
+   "bigs": 120,
+   "sfx": [
+    [
+     "ding",
+     0
+    ]
+   ],
+   "sign": [
+    "tread",
+    ""
+   ]
+  },
+  {
+   "say": "*Bear* ahead? Wrong bear.",
+   "gap": 0.15,
+   "clips": [
+    {
+     "id": "40065346",
+     "t": 0.2,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1.5,
+      1.6
+     ],
+     "g": 1,
+     "cy": 0.3
+    }
+   ],
+   "big": [
+    "*BEAR?*"
+   ],
+   "sfx": [
+    [
+     "pop",
+     0
+    ],
+    [
+     "nope",
+     1.0
+    ]
+   ]
+  },
+  {
+   "say": "That's a *police* officer.",
+   "gap": 0.25,
+   "clips": [
+    {
+     "id": "7714372",
+     "t": 4.2,
+     "cx": [
+      0.36,
+      0.42
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.06
+     ],
+     "g": 1,
+     "cy": 0.5
+    }
+   ],
+   "big": [
+    "POLICE"
+   ],
+   "bigs": 130,
+   "sfx": [
+    [
+     "ding",
+     0
+    ]
+   ]
+  },
+  {
+   "say": "The *chicken* *coop* is open? No eggs here.",
+   "gap": 0.15,
+   "clips": [
+    {
+     "id": "35309332",
+     "t": 0.2,
+     "cx": [
+      0.3,
+      0.3
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.06
+     ],
+     "g": 1,
+     "cy": 0.5
+    },
+    {
+     "id": "36177847",
+     "t": 5,
+     "cx": [
+      0.62,
+      0.6
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.06
+     ],
+     "g": 1,
+     "cy": 0.5
+    }
+   ],
+   "big": [
+    "*CHICKEN COOP?*"
+   ],
+   "bigs": 104,
+   "sfx": [
+    [
+     "pop",
+     0
+    ],
+    [
+     "nope",
+     1.6
+    ]
+   ]
+  },
+  {
+   "say": "That's the *weigh* station.",
+   "gap": 0.25,
+   "clips": [
+    {
+     "id": "17367068",
+     "t": 2.2,
+     "cx": [
+      0.47,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.06
+     ],
+     "g": 1,
+     "cy": 0.5
+    }
+   ],
+   "bigs": 104,
+   "sfx": [
+    [
+     "ding",
+     0
+    ]
+   ],
+   "sign": [
+    "green",
+    "WEIGH|STATION"
+   ]
+  },
+  {
+   "say": "A *skateboard*?",
+   "gap": 0.45,
+   "clips": [
+    {
+     "id": "10240527",
+     "t": 4.2,
+     "cx": [
+      0.5,
+      0.6
+     ],
+     "w": 1,
+     "z": [
+      1.7,
+      1.8
+     ],
+     "g": 1,
+     "cy": 0.92
+    }
+   ],
+   "big": [
+    "*SKATEBOARD?*"
+   ],
+   "bigs": 120,
+   "sfx": [
+    [
+     "pop",
+     0
+    ]
+   ]
+  },
+  {
+   "say": "That's a *flatbed* trailer.",
+   "gap": 0.25,
+   "clips": [
+    {
+     "id": "20654628",
+     "t": 6,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1.1,
+      1.25
+     ],
+     "g": 1,
+     "cy": 0.65
+    }
+   ],
+   "big": [
+    "FLATBED"
+   ],
+   "bigs": 130,
+   "sfx": [
+    [
+     "ding",
+     0
+    ]
+   ]
+  },
+  {
+   "say": "So if he says, catch you on the *flip-flop*...",
+   "gap": 0.1,
+   "clips": [
+    {
+     "id": "35600250",
+     "t": 0.4,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1.05,
+      1.25
+     ],
+     "g": 1,
+     "cy": 0.75
+    }
+   ],
+   "big": [
+    "*FLIP-FLOP?*"
+   ],
+   "bigs": 130,
+   "sfx": [
+    [
+     "pop",
+     0
+    ]
+   ]
+  },
+  {
+   "say": "he just means, see you on the way *back*.",
+   "gap": 0.3,
+   "clips": [
+    {
+     "id": "8552775",
+     "t": 0.2,
+     "cx": [
+      0.5,
+      0.6
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.06
+     ],
+     "g": 1,
+     "cy": 0.5
+    }
+   ],
+   "sfx": [
+    [
+     "horn",
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Which one did you already *know*? Tell us.",
+   "gap": 0.1,
+   "clips": [
+    {
+     "id": "10041464",
+     "t": 1,
+     "cx": [
+      0.4,
+      0.3
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.06
+     ],
+     "g": 1,
+     "cy": 0.5
+    }
+   ]
+  }
+ ],
+ "tail": 0.9,
+ "voice": "af_bella"
+}

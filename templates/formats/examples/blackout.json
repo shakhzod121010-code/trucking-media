@@ -1,0 +1,288 @@
+{
+ "style": "blackout",
+ "speed": 0.96,
+ "chunk": [
+  14,
+  3
+ ],
+ "tail": 1.3,
+ "mv": 0.6,
+ "lines": [
+  {
+   "say": "Imagine every *truck* in America...",
+   "gap": 0.25,
+   "clips": [
+    {
+     "id": "34479229b",
+     "t": 0,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "z": [
+      1.25,
+      1.35
+     ],
+     "cy": 0.45
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "*stopped*. Right *now*.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "id": "6571483",
+     "t": 4.4,
+     "cx": [
+      0.55,
+      0.55
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.06
+     ],
+     "g": 1,
+     "cy": 0.5
+    }
+   ],
+   "big": [
+    "*0 TRUCKS*"
+   ],
+   "bigs": 250,
+   "sfx": [
+    [
+     "hit",
+     0
+    ]
+   ]
+  },
+  {
+   "say": "Within *hours*, the busiest *gas* stations could run dry.",
+   "gap": 0.35,
+   "clips": [
+    {
+     "id": "28501095",
+     "t": 1,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1.05,
+      1.25
+     ],
+     "g": 1,
+     "cy": 0.4
+    }
+   ],
+   "big": [
+    "*HOURS*"
+   ],
+   "tag": "Source: ATA report, When Trucks Stop, America Stops",
+   "sfx": [
+    [
+     "hit",
+     0
+    ]
+   ]
+  },
+  {
+   "say": "Hospitals start running out of basic *supplies*.",
+   "gap": 0.35,
+   "clips": [
+    {
+     "id": "29241126",
+     "t": 1,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.2
+     ],
+     "g": 1.4,
+     "cy": 0.5
+    }
+   ],
+   "big": [
+    "*HOURS*"
+   ],
+   "tag": "Source: ATA report, When Trucks Stop, America Stops",
+   "sfx": [
+    [
+     "hit",
+     0
+    ]
+   ]
+  },
+  {
+   "say": "In a day or two, fresh *food* starts to disappear.",
+   "gap": 0.35,
+   "clips": [
+    {
+     "id": "3929080",
+     "t": 2,
+     "cx": [
+      0.3,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.06
+     ],
+     "g": 1,
+     "cy": 0.5
+    },
+    {
+     "id": "3929080",
+     "t": 8.5,
+     "cx": [
+      0.35,
+      0.55
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.06
+     ],
+     "g": 1,
+     "cy": 0.5
+    }
+   ],
+   "big": [
+    "*DAY 2*"
+   ],
+   "tag": "Source: ATA report, When Trucks Stop, America Stops",
+   "sfx": [
+    [
+     "hit",
+     0
+    ]
+   ]
+  },
+  {
+   "say": "In two to four *weeks*... clean *water* could run out.",
+   "gap": 0.5,
+   "clips": [
+    {
+     "id": "9200530",
+     "t": 29,
+     "cx": [
+      0.4,
+      0.42
+     ],
+     "w": 1,
+     "z": [
+      1.2,
+      1.5
+     ],
+     "g": 1,
+     "cy": 0.4
+    }
+   ],
+   "big": [
+    "*2\u20134 WEEKS*"
+   ],
+   "tag": "Source: ATA report, When Trucks Stop, America Stops",
+   "sfx": [
+    [
+     "hit",
+     0
+    ]
+   ],
+   "bigs": 230
+  },
+  {
+   "say": "But tonight, the shelves are *full*.",
+   "gap": 0.3,
+   "clips": [
+    {
+     "id": "29376327",
+     "t": 2,
+     "cx": [
+      0.5,
+      0.55
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.06
+     ],
+     "g": 1,
+     "cy": 0.5
+    }
+   ],
+   "raw": 1,
+   "sfx": [
+    [
+     "whoosh",
+     0
+    ]
+   ]
+  },
+  {
+   "say": "Because *somebody*... is still *driving*.",
+   "gap": 0.4,
+   "clips": [
+    {
+     "id": "5266051",
+     "t": 3.1,
+     "cx": [
+      0.5,
+      0.62
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.06
+     ],
+     "g": 1.8,
+     "cy": 0.5
+    }
+   ],
+   "raw": 1
+  },
+  {
+   "say": "*Thank* a trucker.",
+   "gap": 0.2,
+   "clips": [
+    {
+     "id": "7541931",
+     "t": 17,
+     "cx": [
+      0.62,
+      0.6
+     ],
+     "w": 1,
+     "z": [
+      1.1,
+      1.25
+     ],
+     "g": 1.5,
+     "cy": 0.5
+    }
+   ],
+   "raw": 1,
+   "big": [
+    "THANK A",
+    "*TRUCKER*"
+   ],
+   "bigs": 210,
+   "nocap": 1,
+   "sfx": [
+    [
+     "horn",
+     0.6
+    ]
+   ]
+  }
+ ],
+ "voice": "af_bella"
+}

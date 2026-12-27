@@ -32,6 +32,19 @@ Clips: Pexels licence. Find pages with WebSearch, get the videos.pexels.com link
 Look at every clip before using it: real US trucks, no visible brand as the subject, nobody shown in a bad light.
 3D is only for diagrams.
 
+## Entertainment formats (REQUIRED from 2026-12-27)
+The owner rejected the reels of 12-25..12-27: they all looked alike (same drone shots of trucks, same captions, same music) and only gave information. Every Reel now needs an idea people would send to a friend, and its own world.
+    python3 templates/formats/build.py spec.json CLIPS_DIR VOICE_DIR out.mp4     (examples: templates/formats/examples/*.json)
+Styles, each with its own font, colour grade, layout and music:
+- western  = comedy / quiz / slang (examples/slang.json)
+- split    = two halves, "you vs him" comparisons (office.json)
+- fruit    = a thing or product tells its own journey (orange.json)
+- dog      = warm humour, framed pictures with a card above (dog.json)
+- blackout = thriller / "what if" with big red counters (blackout.json)
+Rules: the five Reels of a day use five DIFFERENT styles and five different kinds of idea. Add a new style to ST in build.py at least twice a week (new font, colours, music). At most 1 of 5 may be plain news or a rule, and it must be told as a story.
+Footage: people, animals, food, cities, nature, homes, faces and cab interiors come first; trucks are only part of it. At least 7 different places per Reel. No clip may be used again within 14 days (check history.md), and never two aerial truck shots in one Reel. Retired: 18749847 30116749 29089174 17899033 18372583 18372575 31885444 32536402 33870727 6571503 18380253 35210505.
+Finding clips: WebFetch https://www.pexels.com/search/videos/WORD/ lists page links (some words are refused by the site: try another word, do not work around it), then WebFetch the page for the file link.
+
 ## Daily queue (5 Reels a day)
 - The prepare task fills the queue to 5; the posting task publishes one Reel every 4 hours.
 - Finished videos live only on the branch `queue`, never on main (they would make the repo too large). `queue` holds queue.json plus the mp4 files that are not posted yet, as ONE commit that is replaced with a forced push. Never force-push any other branch.

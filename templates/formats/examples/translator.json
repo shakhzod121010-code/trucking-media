@@ -1,0 +1,366 @@
+{
+ "style": "honey",
+ "voice": "af_bella",
+ "speed": 1.08,
+ "chunk": [
+  14,
+  3
+ ],
+ "tail": 0.5,
+ "lines": [
+  {
+   "say": "Truckers speak a second *language*. Here's the translator.",
+   "gap": 0.12,
+   "clips": [
+    {
+     "id": "8528988",
+     "t": 2,
+     "z": [
+      1.0,
+      1.15
+     ],
+     "cx": [
+      0.31,
+      0.45
+     ],
+     "cy": 0.42
+    }
+   ],
+   "big": [
+    "TRUCKER",
+    "*TRANSLATOR*"
+   ],
+   "bigs": 150,
+   "bigy": 300,
+   "sfx": [
+    [
+     "whoosh",
+     0
+    ]
+   ],
+   "capy": 1400
+  },
+  {
+   "say": "Almost *home*.",
+   "gap": 0.2,
+   "clips": [
+    {
+     "id": "8528988",
+     "t": 6,
+     "z": [
+      1.0,
+      1.1
+     ],
+     "cx": [
+      0.45,
+      0.45
+     ],
+     "cy": 0.42
+    }
+   ],
+   "big": [
+    "HE SAYS:"
+   ],
+   "bigs": 130,
+   "bigy": 300,
+   "sfx": [
+    [
+     "pop",
+     0
+    ]
+   ],
+   "capy": 1400
+  },
+  {
+   "say": "Nine *hundred* miles to go.",
+   "gap": 0.3,
+   "clips": [
+    {
+     "id": "31025198",
+     "t": 0.4,
+     "z": [
+      1.45,
+      1.6
+     ],
+     "cx": [
+      0.56,
+      0.56
+     ],
+     "cy": 0.3
+    }
+   ],
+   "big": [
+    "*HE MEANS:*"
+   ],
+   "bigs": 130,
+   "bigy": 300,
+   "sfx": [
+    [
+     "ding",
+     0
+    ]
+   ],
+   "capy": 1400
+  },
+  {
+   "say": "Traffic's not *bad*.",
+   "gap": 0.2,
+   "clips": [
+    {
+     "id": "8528988",
+     "t": 10,
+     "z": [
+      1.0,
+      1.1
+     ],
+     "cx": [
+      0.48,
+      0.48
+     ],
+     "cy": 0.42
+    }
+   ],
+   "big": [
+    "HE SAYS:"
+   ],
+   "bigs": 130,
+   "bigy": 300,
+   "sfx": [
+    [
+     "pop",
+     0
+    ]
+   ],
+   "capy": 1400
+  },
+  {
+   "say": "He has not moved since *lunch*.",
+   "gap": 0.3,
+   "clips": [
+    {
+     "id": "rig",
+     "t": 0.3,
+     "z": [
+      1.0,
+      1.1
+     ],
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "cy": 0.5
+    }
+   ],
+   "big": [
+    "*HE MEANS:*"
+   ],
+   "bigs": 130,
+   "bigy": 300,
+   "sfx": [
+    [
+     "ding",
+     0
+    ]
+   ],
+   "capy": 1400
+  },
+  {
+   "say": "I ate something *healthy*.",
+   "gap": 0.2,
+   "clips": [
+    {
+     "id": "8528988",
+     "t": 14,
+     "z": [
+      1.0,
+      1.1
+     ],
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "cy": 0.42
+    }
+   ],
+   "big": [
+    "HE SAYS:"
+   ],
+   "bigs": 130,
+   "bigy": 300,
+   "sfx": [
+    [
+     "pop",
+     0
+    ]
+   ],
+   "capy": 1400
+  },
+  {
+   "say": "There was *lettuce* on the burger.",
+   "gap": 0.3,
+   "clips": [
+    {
+     "id": "4731139",
+     "t": 3,
+     "z": [
+      1.15,
+      1.35
+     ],
+     "cx": [
+      0.47,
+      0.47
+     ],
+     "cy": 0.5
+    }
+   ],
+   "big": [
+    "*HE MEANS:*"
+   ],
+   "bigs": 130,
+   "bigy": 300,
+   "sfx": [
+    [
+     "ding",
+     0
+    ]
+   ],
+   "capy": 1400
+  },
+  {
+   "say": "I'll be home for *supper*.",
+   "gap": 0.2,
+   "clips": [
+    {
+     "id": "8528988",
+     "t": 20,
+     "z": [
+      1.0,
+      1.1
+     ],
+     "cx": [
+      0.53,
+      0.53
+     ],
+     "cy": 0.42
+    }
+   ],
+   "big": [
+    "HE SAYS:"
+   ],
+   "bigs": 130,
+   "bigy": 300,
+   "sfx": [
+    [
+     "pop",
+     0
+    ]
+   ],
+   "capy": 1400
+  },
+  {
+   "say": "He did not say *which* supper.",
+   "gap": 0.3,
+   "clips": [
+    {
+     "id": "35408009",
+     "t": 22,
+     "z": [
+      1.3,
+      1.6
+     ],
+     "cx": [
+      0.42,
+      0.42
+     ],
+     "cy": 0.6,
+     "g": 1.35
+    }
+   ],
+   "big": [
+    "*HE MEANS:*"
+   ],
+   "bigs": 130,
+   "bigy": 300,
+   "sfx": [
+    [
+     "ding",
+     0
+    ]
+   ],
+   "capy": 1400
+  },
+  {
+   "say": "And when he says, I *miss* you guys?",
+   "gap": 0.3,
+   "clips": [
+    {
+     "id": "8528988",
+     "t": 23.4,
+     "z": [
+      1.1,
+      1.3
+     ],
+     "cx": [
+      0.45,
+      0.45
+     ],
+     "cy": 0.4
+    }
+   ],
+   "capy": 1400
+  },
+  {
+   "say": "That one needs no *translation*.",
+   "gap": 0.45,
+   "clips": [
+    {
+     "id": "6565090",
+     "t": 13,
+     "z": [
+      1.3,
+      1.45
+     ],
+     "cx": [
+      0.45,
+      0.45
+     ],
+     "cy": 0.25,
+     "g": 1.15
+    }
+   ],
+   "sfx": [
+    [
+     "chime",
+     0
+    ]
+   ],
+   "capy": 1400
+  },
+  {
+   "say": "What does *yours* always say?",
+   "gap": 0.4,
+   "clips": [
+    {
+     "id": "8528988",
+     "t": 30,
+     "z": [
+      1.0,
+      1.1
+     ],
+     "cx": [
+      0.46,
+      0.46
+     ],
+     "cy": 0.42
+    }
+   ],
+   "big": [
+    "TELL US",
+    "*YOURS*"
+   ],
+   "bigs": 140,
+   "bigy": 300,
+   "capy": 1400
+  }
+ ]
+}

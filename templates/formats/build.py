@@ -9,7 +9,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from kokoro_onnx import Kokoro
 spec=json.load(open(sys.argv[1])); CL,VD,OUT=sys.argv[2:5]; PREV=len(sys.argv)>5
 W,H,FPS,SR=1080,1920,30,48000; HERE=os.path.dirname(os.path.abspath(__file__))
-F=lambda n,s: ImageFont.truetype(f"{HERE}/fonts/{n}.ttf",s)
+def F(n,s):
+    f=ImageFont.truetype(f"{HERE}/fonts/{n}.ttf",s)
+    if n=="fredoka": f.set_variation_by_name("Bold")
+    return f
 # look per format: caption font/size/colours/place, grade, music
 ST={
  "western": dict(font="rye",size=92,y=1330,fg=(255,244,214),hi=(255,176,32),stroke=(58,24,6),sw=12,up=0,big="rye",bigs=150,bigy=470,sat=1.18,con=1.08,tint=(1.06,1.0,.88),music="western"),
@@ -17,6 +20,11 @@ ST={
  "fruit":   dict(font="baloo-2",size=104,y=1360,fg=(255,255,255),hi=(255,138,0),stroke=(40,60,20),sw=14,up=0,big="baloo-2",bigs=150,bigy=430,sat=1.3,con=1.05,tint=(1.03,1.01,.97),music="ukulele"),
  "dog":     dict(font="anton",size=80,y=1420,fg=(255,255,255),hi=(120,220,255),stroke=(24,30,60),sw=12,up=0,big="anton",bigs=100,bigy=360,sat=1.08,con=1.0,tint=(1.03,1.0,.96),music="lofi"),
  "blackout":dict(font="bebas-neue",size=124,y=1300,fg=(255,255,255),hi=(255,48,40),stroke=(0,0,0),sw=6,up=1,big="bebas-neue",bigs=300,bigy=420,sat=.42,con=1.2,tint=(.9,1.0,1.1),music="tense"),
+ "honey":   dict(font="luckiest-guy",size=96,y=1360,fg=(255,255,255),hi=(255,206,0),stroke=(32,20,0),sw=13,up=1,big="luckiest-guy",bigs=190,bigy=430,sat=1.15,con=1.06,tint=(1.04,1.01,.93),music="gameshow"),
+ "vhs":     dict(font="vt323",size=108,y=1350,fg=(255,255,255),hi=(255,230,70),stroke=(20,20,40),sw=7,up=0,big="vt323",bigs=150,bigy=420,sat=.9,con=.96,tint=(1.05,.99,.99),music="musicbox",frame="rec"),
+ "menu":    dict(font="dm-serif",size=80,y=1370,fg=(250,240,214),hi=(236,190,90),stroke=(40,8,10),sw=8,up=0,big="great-vibes",bigs=170,bigy=420,sat=1.02,con=1.05,tint=(1.07,.99,.9),music="waltz",frame="gold"),
+ "woods":   dict(font="fredoka",size=92,y=1370,fg=(255,249,224),hi=(255,205,60),stroke=(22,44,24),sw=12,up=0,big="fredoka",bigs=150,bigy=390,sat=1.12,con=1.05,tint=(1.03,1.02,.94),music="woods",frame="leaf",weight="Bold"),
+ "archive": dict(font="special-elite",size=78,y=1350,fg=(248,236,208),hi=(255,196,80),stroke=(35,22,8),sw=9,up=0,big="special-elite",bigs=170,bigy=420,sat=.08,con=1.12,tint=(1.14,1.0,.76),music="rag",frame="film"),
 }
 S={**ST[spec["style"]],**spec.get("override",{})}
 # ---------- voice
@@ -93,6 +101,57 @@ elif M=="uplift":
         if b>=2: [put(mu,t+z*q,kick(),.5*g) for z in (0,2)]; [put(mu,t+z*q/2,hat(),.2) for z in range(1,8,2)]
         if b>=4: [put(mu,t+z*q,snare(),.25) for z in (1,3)]
         t+=4*q; b+=1
+elif M=="gameshow":
+    q=60/128; ch=[(36,[60,64,67]),(41,[60,65,69]),(43,[59,62,67]),(36,[60,64,67])]
+    mar=lambda m:(lambda x:(np.sin(2*np.pi*hz(m)*x)+.3*np.sin(2*np.pi*hz(m)*4*x)*np.exp(-x*30))*np.exp(-x*11)*np.minimum(1,x*500))(ar(.5))
+    while t<DUR:
+        r,c=ch[b%4]
+        for j,o in enumerate((0,.5,1.5,2,2.75,3.5)): put(mu,t+o*q,mar(c[j%3]+12),.4)
+        for z in range(4): put(mu,t+z*q,pluck(r+(7 if z%2 else 0),.6,.99,.3),.7); put(mu,t+(z+.5)*q,hat(90),.5)
+        put(mu,t,kick(),.6); put(mu,t+2*q,kick(),.6); put(mu,t+3*q,snare(),.3)
+        t+=4*q; b+=1
+elif M=="musicbox":
+    q=60/92; ch=[(48,[72,76,79,84]),(45,[69,72,76,81]),(41,[65,69,72,77]),(43,[67,71,74,79])]
+    box=lambda m:(lambda x:(np.sin(2*np.pi*hz(m)*x)+.45*np.sin(2*np.pi*hz(m)*2.76*x)*np.exp(-x*9))*np.exp(-x*3.2)*np.minimum(1,x*800))(ar(1.4))
+    while t<DUR:
+        r,c=ch[b%4]
+        for z,i_ in enumerate((0,1,2,3,2,1,2,1)): put(mu,t+z*q/2,box(c[i_]),.22 if z else .34)
+        put(mu,t,pad([r+12,r+19,r+24],4*q+.5,.35,900))
+        t+=4*q; b+=1
+    mu+=.012*hp(rng.standard_normal(len(mu)),4000)
+elif M=="waltz":
+    q=60/138; ch=[(45,[60,64,69]),(38,[62,65,69]),(40,[59,62,68]),(45,[60,64,69])]; mel=[81,84,83,81,77,76,80,83,81,76,72,69]
+    acc=lambda m,l: (lambda x:lp(sum(np.sign(np.sin(2*np.pi*hz(m)*(1+d)*x)) for d in (-.004,.004)),2600)*np.minimum(1,np.minimum(x*25,(l-x)*12))*(1+.12*np.sin(2*np.pi*6*x))*.3)(ar(l))
+    while t<DUR:
+        r,c=ch[b%4]; put(mu,t,pluck(r,1.0,.995,.3),.9)
+        for o in (1,2): [put(mu,t+o*q,acc(m,q*.6),.2) for m in c]
+        [put(mu,t+z*q,acc(mel[(b*3+z)%12],q*.95),.3) for z in range(3)]
+        t+=3*q; b+=1
+elif M=="rag":
+    q=60/104; ch=[(36,[64,67,72]),(33,[64,69,72]),(38,[66,69,74]),(31,[65,67,71])]
+    pn=lambda m,l=.6:(lambda x:sum(np.sin(2*np.pi*hz(m)*h*(1+.002*h)*x)/h**1.6 for h in (1,2,3,4))*np.exp(-x*6)*np.minimum(1,x*600)*np.minimum(1,(l-x)*20))(ar(l))
+    mel=[76,79,81,79,None,84,81,79]
+    while t<DUR:
+        r,c=ch[b%4]
+        for z in range(4):
+            if z%2==0: put(mu,t+z*q,pn(r+12+(7 if z else 0),.8),.55)
+            else: [put(mu,t+z*q,pn(m,.35),.22) for m in c]
+        for z in range(8):
+            m=mel[(z+b*3)%8]
+            if m: put(mu,t+(z/2+(.09 if z%2 else 0))*q,pn(m+(b%4==2)*2),.3)
+        t+=4*q; b+=1
+    mu=hp(lp(mu,4200),140)+.01*(rng.random(len(mu))>.998)*rng.standard_normal(len(mu))*5
+elif M=="woods":
+    q=60/100; ch=[(43,[59,62,67]),(40,[59,64,67]),(48,[60,64,67]),(50,[57,62,66])]; mel=[79,None,83,86,84,None,81,None,79,81,83,None,74,None,None,None]
+    wh=lambda m,l: (lambda x:np.sin(2*np.pi*hz(m)*x+.35*np.sin(2*np.pi*5.4*x))*np.minimum(1,np.minimum(x*14,(l-x)*9)))(ar(l))
+    while t<DUR:
+        r,c=ch[b%4]; put(mu,t,pluck(r,1.4,.995,.2),.8); put(mu,t+2*q,pluck(r+7,1.0,.994,.2),.6)
+        for z,o in enumerate((.5,1,1.5,2.5,3,3.5)): put(mu,t+o*q,pluck(c[z%3]+12,.9,.993,.5),.28)
+        for z in range(4):
+            m=mel[(b%4)*4+z]
+            if m: put(mu,t+z*q,wh(m,q*1.2),.14)
+        if b%3==1: [put(mu,t+.9+z*.09,(lambda x:np.sin(2*np.pi*(3200*x+5000*x*x))*np.sin(np.pi*x/.07))(ar(.07)),.07) for z in range(3)]
+        t+=4*q; b+=1
 elif M=="tense":
     x=np.arange(len(mu))/SR; dr=lp(sum(np.sin(2*np.pi*f*x+np.sin(2*np.pi*.11*x)*2) for f in (41.2,41.6,61.9,82.6))+.8*rng.standard_normal(len(x))*(.5+.5*np.sin(2*np.pi*.07*x)),260); mu+=.5*dr/np.abs(dr).max()
     while t<DUR:
@@ -110,6 +169,9 @@ def SFX(k_):
     if k_=="hit": x=ar(1.6); return np.sin(2*np.pi*(36*x+14*(1-np.exp(-x*14))))*np.exp(-x*2.6)+.25*lp(rng.standard_normal(len(x)),900)*np.exp(-x*7)
     if k_=="whoosh": x=np.linspace(-1,1,int(.55*SR)); return lp(rng.standard_normal(len(x)),3200)*np.exp(-(x*2.4)**2)*.7
     if k_=="scratch": x=ar(.35); return hp(rng.standard_normal(len(x)),900)*np.abs(np.sin(2*np.pi*(9-14*x)*x))*np.exp(-x*5)*.6
+    if k_=="tick": x=ar(.12); return np.sin(2*np.pi*1500*x)*np.exp(-x*60)*.9+np.sin(2*np.pi*700*x)*np.exp(-x*40)*.5
+    if k_=="buzz": x=ar(1.4); f=215+14*np.sin(2*np.pi*7*x); ph=2*np.pi*np.cumsum(f)/SR; return lp((np.sin(ph)+.6*np.sin(2*ph)+.4*np.sin(3*ph))*(1+.4*np.sin(2*np.pi*23*x)),2400)*np.sin(np.pi*x/1.4)*.3
+    if k_=="bigHorn": x=ar(1.7); return lp(sum(np.sign(np.sin(2*np.pi*f*x)) for f in (155,185,233,311)),1800)*np.minimum(1,np.minimum(x*25,(1.7-x)*5))*(1-.9*((x>.62)&(x<.74)))*.34
     if k_=="horn": x=ar(1.0); return lp(sum(np.sign(np.sin(2*np.pi*f*x)) for f in (233,293,349)),1500)*np.minimum(1,np.minimum(x*18,(1-x)*7))*.16
     if k_=="chime": return sum(np.concatenate([np.zeros(int(z*.07*SR)),np.sin(2*np.pi*hz(m)*ar(.7))*np.exp(-ar(.7)*6),np.zeros(int((3-z)*.07*SR))])[:int(.9*SR)] for z,m in enumerate((79,83,86,91)))*.3
 for a,b_,L in scenes:
@@ -186,6 +248,20 @@ def road_sign(kind,s):   # "green" guide sign with text, "tread" = yellow diamon
     return np.asarray(im.resize((560,560),Image.LANCZOS))
 signs={i:road_sign(*L["sign"]) for i,(_,_,L) in enumerate(scenes) if L.get("sign")}
 labs={i:[pill(q,46,"playfair-display",(255,255,255,235),(20,20,20)) for q in L["lab"]] for i,(_,_,L) in enumerate(scenes) if "bot" in L}
+def frame_overlay(kind):
+    if not kind: return None
+    im=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
+    if kind=="rec":
+        f=F("vt323",70); d.ellipse((62,132,100,170),fill=(235,40,40,255)); d.text((118,151),"REC",font=f,fill="white",anchor="lm",stroke_width=4,stroke_fill="black")
+        for x0,y0,dx,dy in ((40,90,1,1),(W-40,90,-1,1),(40,H-90,1,-1),(W-40,H-90,-1,-1)): d.line((x0,y0,x0+dx*110,y0),fill=(255,255,255,210),width=7); d.line((x0,y0,x0,y0+dy*110),fill=(255,255,255,210),width=7)
+    elif kind=="gold":
+        d.rectangle((34,34,W-35,H-35),outline=(214,172,84,255),width=8); d.rectangle((54,54,W-55,H-55),outline=(214,172,84,255),width=3)
+    elif kind=="leaf":
+        d.rounded_rectangle((26,26,W-27,H-27),70,outline=(46,98,52,255),width=22); d.rounded_rectangle((50,50,W-51,H-51),50,outline=(255,205,60,255),width=6)
+    elif kind=="film":
+        d.rounded_rectangle((-60,-60,W+59,H+59),130,outline=(18,12,6,255),width=92)
+    return np.asarray(im)
+FRAME=frame_overlay(S.get("frame")); SCAN=(1-.13*(((np.arange(H)//4)%2))).astype(np.float32)[:,None,None]
 N=int(DUR*FPS); enc=None
 if not PREV: enc=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i",f"/tmp/vo{tag}.wav","-i",f"/tmp/bg{tag}.wav","-filter_complex",
  "[1:a]highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=1.6[v];[2:a]volume=0.8[b];[v][b]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]",
@@ -205,7 +281,10 @@ for i in range(N):
     else: im,ts=layer(top,t,("t",ei),W,H); im=im.copy()
     for q in [q for q in act if q[1]<ei]: act[q][1].p.kill(); act[q][1].bad>2 and print("WARNING clip too short",act[q][1].c["id"],act[q][1].bad); del act[q]
     im=im if L.get("raw") else cv2.LUT(cv2.transform(im,mat),lut); im=cv2.multiply(im,vig,scale=1/255)
-    if ts<.1 and i>3 and S["music"] in("ukulele","western","tense"): im=cv2.addWeighted(im,1,im,.35*(1-ts/.1),0)
+    if ts<.1 and i>3 and not L.get("noflash") and S["music"] in("ukulele","western","tense","gameshow"): im=cv2.addWeighted(im,1,im,.35*(1-ts/.1),0)
+    if S.get("frame")=="rec": im=(im*SCAN).astype(np.uint8)
+    if S.get("frame")=="film": im=cv2.convertScaleAbs(im,alpha=1+.035*np.sin(i*1.9)*rng.random(),beta=0); g=rng.integers(0,26,(960,540),np.uint8); im=cv2.subtract(cv2.add(im,cv2.merge([cv2.resize(g,(W,H))]*3)),(13,13,13,0))
+    if FRAME is not None: over(im,FRAME,0,0)
     if big is not None:
         u=min(1,(t-a)/.22); z=1+.35*(1-u)**2 if S["music"]=="tense" else .6+.4*(1-(1-u)**3)*(1+.12*np.sin(u*np.pi)); z=max(z,.05) if i>2 else 1
         q=big if abs(z-1)<.01 else cv2.resize(big,None,fx=z,fy=z,interpolation=cv2.INTER_AREA); over(im,q,(W-q.shape[1])//2,int(L.get("bigy",S["bigy"])-q.shape[0]/2),1 if i<3 else min(1,u*2))

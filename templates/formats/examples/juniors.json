@@ -1,0 +1,308 @@
+{
+ "style": "vhs",
+ "voice": "af_bella",
+ "speed": 1.05,
+ "chunk": [
+  13,
+  3
+ ],
+ "tail": 0.7,
+ "lines": [
+  {
+   "say": "Now hiring: junior *truck* drivers. Meet the applicants.",
+   "gap": 0.2,
+   "clips": [
+    {
+     "id": "6349214",
+     "t": 0.8,
+     "z": [
+      1.0,
+      1.05
+     ],
+     "cx": [
+      0.3,
+      0.3
+     ],
+     "cy": 0.55,
+     "fit": 1000,
+     "w": 1
+    },
+    {
+     "id": "6349214",
+     "t": 2.6,
+     "z": [
+      1.3,
+      1.4
+     ],
+     "cx": [
+      0.37,
+      0.37
+     ],
+     "cy": 0.6,
+     "fit": 1000,
+     "w": 1
+    }
+   ],
+   "big": [
+    "NOW HIRING:",
+    "*JUNIOR TRUCK*",
+    "*DRIVERS*"
+   ],
+   "bigs": 108,
+   "bigy": 330,
+   "sfx": [
+    [
+     "chime",
+     0
+    ]
+   ],
+   "capy": 1520
+  },
+  {
+   "say": "Number one has serious experience. With *toy* trucks.",
+   "gap": 0.2,
+   "clips": [
+    {
+     "id": "5511146",
+     "t": 9.8,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "cy": 0.5,
+     "sp": 0.5
+    }
+   ],
+   "big": [
+    "*#1*"
+   ],
+   "bigs": 190,
+   "bigy": 350,
+   "sfx": [
+    [
+     "pop",
+     0
+    ]
+   ],
+   "capy": 1520
+  },
+  {
+   "say": "Number two listed one skill. *Snacks*.",
+   "gap": 0.2,
+   "clips": [
+    {
+     "id": "8576587",
+     "t": 8.6,
+     "z": [
+      1.0,
+      1.06
+     ],
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "cy": 0.5,
+     "fit": 1000
+    }
+   ],
+   "big": [
+    "*#2*"
+   ],
+   "bigs": 190,
+   "bigy": 300,
+   "sfx": [
+    [
+     "pop",
+     0
+    ]
+   ],
+   "capy": 1520
+  },
+  {
+   "say": "Number three is already on his *break*.",
+   "gap": 0.2,
+   "clips": [
+    {
+     "id": "3676978",
+     "t": 0.3,
+     "z": [
+      1.0,
+      1.06
+     ],
+     "cx": [
+      0.6,
+      0.6
+     ],
+     "cy": 0.5,
+     "fit": 1000
+    }
+   ],
+   "big": [
+    "*#3*"
+   ],
+   "bigs": 190,
+   "bigy": 300,
+   "sfx": [
+    [
+     "pop",
+     0
+    ]
+   ],
+   "capy": 1520
+  },
+  {
+   "say": "Number four is free for *night* shifts. Until about eight.",
+   "gap": 0.2,
+   "clips": [
+    {
+     "id": "7413268",
+     "t": 3,
+     "z": [
+      1.0,
+      1.08
+     ],
+     "cx": [
+      0.36,
+      0.36
+     ],
+     "cy": 0.5,
+     "fit": 1000
+    }
+   ],
+   "big": [
+    "*#4*"
+   ],
+   "bigs": 190,
+   "bigy": 300,
+   "sfx": [
+    [
+     "pop",
+     0
+    ]
+   ],
+   "capy": 1520
+  },
+  {
+   "say": "Number five did not wait for the interview.",
+   "gap": 0.2,
+   "clips": [
+    {
+     "id": "7539659",
+     "t": 22,
+     "z": [
+      1.25,
+      1.45
+     ],
+     "cx": [
+      0.45,
+      0.45
+     ],
+     "cy": 0.34
+    }
+   ],
+   "big": [
+    "*#5*"
+   ],
+   "bigs": 190,
+   "bigy": 260,
+   "sfx": [
+    [
+     "bigHorn",
+     1.4
+    ]
+   ],
+   "capy": 1520
+  },
+  {
+   "say": "References? Dad says, a *natural*.",
+   "gap": 0.2,
+   "clips": [
+    {
+     "id": "7539659",
+     "t": 43,
+     "z": [
+      1.1,
+      1.2
+     ],
+     "cx": [
+      0.6,
+      0.6
+     ],
+     "cy": 0.5
+    }
+   ],
+   "capy": 1520
+  },
+  {
+   "say": "So why trucking? Easy.",
+   "gap": 0.2,
+   "clips": [
+    {
+     "id": "7539659",
+     "t": 18.3,
+     "z": [
+      1.75,
+      1.9
+     ],
+     "cx": [
+      0.45,
+      0.45
+     ],
+     "cy": 0.34
+    }
+   ],
+   "capy": 1520
+  },
+  {
+   "say": "Somebody they love probably *drives* one.",
+   "gap": 0.35,
+   "clips": [
+    {
+     "id": "7539659",
+     "t": 1.0,
+     "z": [
+      1.35,
+      1.6
+     ],
+     "cx": [
+      0.45,
+      0.45
+     ],
+     "cy": 0.62
+    }
+   ],
+   "capy": 1520
+  },
+  {
+   "say": "Which one would *you* hire?",
+   "gap": 1.0,
+   "clips": [
+    {
+     "id": "grid",
+     "t": 0,
+     "z": [
+      1,
+      1
+     ],
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "cy": 0.5
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0
+    ]
+   ],
+   "capy": 640,
+   "raw": 1
+  }
+ ]
+}

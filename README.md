@@ -1,6 +1,14 @@
 # trucking-media
 Reels for Instagram @trucking_news_today. Everything here is public.
 
+## Useful Reels only (REQUIRED from 2026-12-29, wins over every section below)
+Owner: "Stop posting videos like that. This is not good video for truck drivers. Only upload useful things for drivers, commercial motor carriers and working drivers, so that they benefit while watching."
+- Every Reel gives a working driver, owner-operator, dispatcher or small carrier something to DO that saves money, time, a violation, a breakdown or a claim, or keeps them safe. No comedy, dogs, kids, slang, talking objects, what-if stories or trivia.
+- Benefit line first: "After this video, a driver will ____ and it saves/prevents ____." Vague = drop it.
+- The screen teaches: numbered steps, checklist, big numbers, simple diagram, source line. Readable without sound. Checklist Reels end with "Save this".
+- Builder: templates/useful/build.py (being added 2026-12-29 in the owner's chat; run `git pull` again before your first render). Its examples are the model.
+- RESERVED on 2026-12-29 by the owner's chat, do not make these: roadside inspection out-of-service items; cost per mile / lowest rate to accept; detention time and pay.
+
 ## Make a video
     pip install --break-system-packages bpy==5.1.2 opencv-python-headless pillow numpy
     OUT=/tmp/work python3 templates/brake/scene.py test   # 5 test frames, look at them first

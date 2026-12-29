@@ -11,19 +11,19 @@
    "say": "Two bad brakes out of *ten*. That's all it takes to get your truck *parked*.",
    "clips": [
     {
-     "id": "35210505",
-     "t": 1,
+     "id": "37456057b",
+     "t": 0.5,
      "cx": [
-      0.4,
-      0.45
+      0.75,
+      0.75
      ],
      "w": 1,
      "z": [
-      1,
-      1.1
+      1.25,
+      1.3250000000000002
      ],
      "g": 1,
-     "cy": 0.68
+     "cy": 0.4
     }
    ],
    "panel": {
@@ -50,19 +50,34 @@
    "say": "It's the *twenty percent* rule. And brakes were the number one vehicle problem at Roadcheck *again*.",
    "clips": [
     {
-     "id": "35210503",
-     "t": 6.6,
+     "id": "4157778",
+     "t": 2.5,
      "cx": [
-      0.4,
-      0.35
+      0.6,
+      0.6
      ],
-     "w": 1,
+     "w": 0.7,
      "z": [
-      1.3,
-      1.4
+      1,
+      1.06
      ],
      "g": 1,
-     "cy": 0.65
+     "cy": 0.5
+    },
+    {
+     "id": "37456057b",
+     "t": 3,
+     "cx": [
+      0.8,
+      0.8
+     ],
+     "w": 0.3,
+     "z": [
+      1.5,
+      1.59
+     ],
+     "g": 1,
+     "cy": 0.45
     }
    ],
    "panel": {
@@ -84,24 +99,24 @@
    "say": "Here's how to check yours. Park *level*, *chock* the wheels, release the spring brakes.",
    "clips": [
     {
-     "id": "35210505",
-     "t": 14,
+     "id": "37456057b",
+     "t": 8,
      "cx": [
-      0.45,
-      0.5
+      0.28,
+      0.28
      ],
      "w": 1,
      "z": [
-      1,
-      1.05
+      1.2,
+      1.272
      ],
      "g": 1,
-     "cy": 0.7
+     "cy": 0.55
     }
    ],
    "panel": {
     "type": "steps",
-    "title": "MEASURE YOUR PUSHROD STROKE",
+    "title": "DRUM BRAKES: MEASURE PUSHROD STROKE",
     "items": [
      [
       "1",
@@ -118,7 +133,7 @@
     ],
     "on": 0,
     "at": [
-     0.8,
+     0.3,
      99,
      99
     ]
@@ -147,7 +162,7 @@
    ],
    "panel": {
     "type": "steps",
-    "title": "MEASURE YOUR PUSHROD STROKE",
+    "title": "DRUM BRAKES: MEASURE PUSHROD STROKE",
     "items": [
      [
       "1",
@@ -173,50 +188,50 @@
    "gap": 0.18
   },
   {
-   "say": "Have a helper *hold* the brake pedal down. Measure how far the mark *moved*.",
+   "say": "Hands *clear*. Have a helper *hold* the brake pedal down. Then measure how far the mark *moved*.",
    "clips": [
     {
-     "id": "6685044",
-     "t": 1.5,
+     "id": "5434332",
+     "t": 14.2,
      "cx": [
-      0.55,
-      0.6
+      0.4,
+      0.4
      ],
      "w": 1,
      "z": [
-      1.1,
-      1.2
+      1.0,
+      1.06
      ],
      "g": 1,
-     "cy": 0.6
+     "cy": 0.5
     }
    ],
    "panel": {
     "type": "push",
-    "title": "STEP 4: FULL BRAKE APPLICATION",
+    "title": "STEP 4: HANDS CLEAR, BRAKES FULLY APPLIED",
     "stage": 1,
-    "t": 1.4
+    "t": "s3"
    },
    "src": "Source: CVSA brake inspection procedure; 49 CFR 393.47",
    "gap": 0.18
   },
   {
-   "say": "Type *thirty* chamber, two inches is the limit. Long stroke, two and a half. Type twenty or twenty-four, one and three quarters.",
+   "say": "Type *thirty* chamber, two inches is the limit. Type thirty *long stroke*, two and a half. *Standard* twenty or twenty-four, one and three quarters.",
    "clips": [
     {
-     "id": "35210505",
-     "t": 24,
+     "id": "37456057b",
+     "t": 14,
      "cx": [
-      0.35,
-      0.3
+      0.72,
+      0.72
      ],
      "w": 1,
      "z": [
-      1.2,
-      1.3
+      1.5,
+      1.59
      ],
      "g": 1,
-     "cy": 0.72
+     "cy": 0.4
     }
    ],
    "panel": {
@@ -252,23 +267,23 @@
      "s3"
     ]
    },
-   "src": "Source: CVSA brake inspection procedure; 49 CFR 393.47",
+   "src": "Type 20/24 long stroke differs: check the chamber tag and 49 CFR 393.47.",
    "gap": 0.18
   },
   {
    "say": "Over the limit? Don't just tighten an *automatic* slack adjuster. Something is *worn* or broken. Get it repaired before you roll.",
    "clips": [
     {
-     "id": "6685032",
+     "id": "7006126",
      "t": 3,
      "cx": [
-      0.82,
-      0.84
+      0.55,
+      0.55
      ],
      "w": 1,
      "z": [
-      1.5,
-      1.6
+      1.1,
+      1.1660000000000001
      ],
      "g": 1,
      "cy": 0.5
@@ -297,26 +312,26 @@
      "s4"
     ]
    },
-   "src": "Source: 49 CFR 396, Appendix A",
+   "src": "Source: Meritor and Bendix guidance, via Overdrive",
    "gap": 0.18
   },
   {
    "say": "*Save* this, and check them before an inspector does.",
    "clips": [
     {
-     "id": "35210503",
-     "t": 0.3,
+     "id": "37456057b",
+     "t": 17,
      "cx": [
-      0.5,
-      0.5
+      0.42,
+      0.42
      ],
      "w": 1,
      "z": [
-      1,
-      1.05
+      1.0,
+      1.06
      ],
      "g": 1,
-     "cy": 0.55
+     "cy": 0.5
     }
    ],
    "panel": {

@@ -92,10 +92,12 @@ def P_flow(p,u,s):         # nodes [text], broken = index of the broken link (No
     return im
 def P_card(p,u,s):         # mock paper document with a stamp
     im,d=base(); d.rounded_rectangle((90,30,990,PH-30),18,fill=(240,238,228)); d.text((540,82),p["title"],font=fit(p["title"],"Black",42,840),fill=(40,44,56),anchor="mm"); d.line((130,116,950,116),fill=(150,150,145),width=3)
-    for i,(l,v) in enumerate(p["rows"]): y=166+i*76; d.text((130,y),l,font=F("Medium",32),fill=(110,112,118),anchor="lm"); d.text((470,y),v,font=F("SemiBold",36),fill=(40,44,56),anchor="lm")
+    for i,(l,v,*t_) in enumerate(p["rows"]):
+        if t_ and u<t_[0]: continue
+        y=166+i*76; d.text((130,y),l,font=F("Medium",32),fill=(110,112,118),anchor="lm"); d.text((470,y),v,font=F("SemiBold",36),fill=(40,44,56),anchor="lm")
     d.text((130,PH-62),"EXAMPLE",font=F("Bold",28),fill=(170,168,160),anchor="lm"); a=ease(u,p.get("t",1),.18)
     if a>0:
-        f=fit(p["stamp"],"Black",84,760); w=int(f.getlength(p["stamp"]))+80; st=Image.new("RGBA",(w,150),(0,0,0,0)); q=ImageDraw.Draw(st); q.rounded_rectangle((5,5,w-6,144),18,fill=(240,238,228,215),outline=(214,40,32,255),width=10); q.text((w/2,75),p["stamp"],font=f,fill=(214,40,32,255),anchor="mm"); z=1+.5*(1-a); st=st.resize((int(w*z),int(150*z))).rotate(9,expand=True,resample=Image.BICUBIC); im.paste(st,(540-st.width//2,330-st.height//2),st)
+        f=fit(p["stamp"],"Black",84,760); w=int(f.getlength(p["stamp"]))+80; st=Image.new("RGBA",(w,150),(0,0,0,0)); q=ImageDraw.Draw(st); q.rounded_rectangle((5,5,w-6,144),18,fill=(240,238,228,215),outline=(214,40,32,255),width=10); q.text((w/2,75),p["stamp"],font=f,fill=(214,40,32,255),anchor="mm"); z=1+.5*(1-a); st=st.resize((int(w*z),int(150*z))).rotate(9,expand=True,resample=Image.BICUBIC); im.paste(st,(540-st.width//2,p.get("sy",330)-st.height//2),st)
     return im
 def P_msg(p,u,s):          # text message to the broker
     im,d=base(); title(d,p["title"]); f=F("SemiBold",45); ls=p["text"].split("|"); h=len(ls)*62+60; d.rounded_rectangle((90,100,1036,100+h),40,fill=(38,110,235)); d.polygon([(1000,100+h-50),(1060,100+h),(960,100+h-8)],fill=(38,110,235)); m=int(max(0,(u-.2))*42)
@@ -132,7 +134,7 @@ def P_push(p,u,s):         # brake chamber: pushrod moves out, a ruler shows the
     im=im.resize((W,PH),Image.LANCZOS); d=ImageDraw.Draw(im); title(d,p["title"])
     d.text((210,300),"BRAKE|CHAMBER".replace("|","\n"),font=F("Bold",34),fill=BG,anchor="mm",align="center"); 
     if st==0: d.text((400,220),"Mark the pushrod here",font=F("Bold",42),fill=AC,anchor="lm"); d.line((420,244,374,272),fill=AC,width=5)
-    elif mv>=149: d.text((400,220),"Measure this distance",font=F("Bold",42),fill=TX,anchor="lm"); d.text((442,452),"STROKE",font=F("Black",44),fill=TX,anchor="mm")
+    elif mv>=149: d.text((400,220),"Measure this distance",font=F("Bold",42),fill=TX,anchor="lm"); d.text((540,404),"STROKE",font=F("Black",44),fill=AC,anchor="lm")
     return im
 PAN={k_[2:]:v for k_,v in list(globals().items()) if k_.startswith("P_")}
 def tr(o,s):               # "s2" or "s2+0.5" in any time field = start of sentence 2 of the line

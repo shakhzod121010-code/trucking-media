@@ -45,19 +45,19 @@
    "say": "The fix starts *before* you take the load. Get three things *written* on the rate con.",
    "clips": [
     {
-     "id": "6685044",
-     "t": 8,
+     "id": "8731441",
+     "t": 7,
      "cx": [
-      0.62,
-      0.6
+      0.85,
+      0.85
      ],
      "w": 1,
      "z": [
-      1.1,
-      1.2
+      1.5,
+      1.59
      ],
      "g": 1,
-     "cy": 0.45
+     "cy": 0.25
     }
    ],
    "panel": {
@@ -78,8 +78,8 @@
      ]
     ],
     "at": [
-     "s2-0.3",
-     "s2+0.6",
+     0.4,
+     "s2+0.4",
      "s2+1.4"
     ]
    },
@@ -87,7 +87,7 @@
    "gap": 0.7
   },
   {
-   "say": "At the gate, take a *photo* that shows the place and time. Have them sign your *in* *time* on the bill of lading.",
+   "say": "At the gate, take a *photo* that shows the place and time. Have them sign your *in* *time* on the check-in sheet or bill of lading.",
    "clips": [
     {
      "id": "18380253",
@@ -107,7 +107,7 @@
    ],
    "panel": {
     "type": "card",
-    "title": "BILL OF LADING",
+    "title": "CHECK-IN SHEET / BILL OF LADING",
     "rows": [
      [
       "Arrived",
@@ -119,11 +119,13 @@
      ],
      [
       "In time signed",
-      "R. Shipper"
+      "R. Shipper",
+      "s2+0.7"
      ]
     ],
     "stamp": "SIGNED",
-    "t": "s2+0.7"
+    "t": "s2+0.9",
+    "sy": 455
    },
    "src": "Free time and rates vary. Your rate confirmation decides.",
    "gap": 0.18
@@ -160,34 +162,34 @@
    "say": "Leaving? Get the *out* *time* signed too. Then show the math on the invoice, and send it the *same day*.",
    "clips": [
     {
-     "id": "5790500",
-     "t": 5,
-     "cx": [
-      0.4,
-      0.5
-     ],
-     "w": 1,
-     "z": [
-      1,
-      1.05
-     ],
-     "g": 1,
-     "cy": 0.5
-    },
-    {
-     "id": "34479231",
-     "t": 4,
+     "id": "20654627",
+     "t": 8,
      "cx": [
       0.5,
       0.5
      ],
      "w": 1,
      "z": [
-      1,
-      1.05
+      1.0,
+      1.06
      ],
      "g": 1,
-     "cy": 0.55
+     "cy": 0.5
+    },
+    {
+     "id": "20654627",
+     "t": 26,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1.0,
+      1.06
+     ],
+     "g": 1,
+     "cy": 0.6
     }
    ],
    "panel": {
@@ -256,24 +258,24 @@
    "say": "Some brokers only give you twenty-four to forty-eight *hours* to claim. *Save* this for your next live load.",
    "clips": [
     {
-     "id": "35210503",
-     "t": 0.3,
+     "id": "18370431",
+     "t": 2,
      "cx": [
       0.5,
-      0.5
+      0.55
      ],
      "w": 1,
      "z": [
-      1,
-      1.05
+      1.05,
+      1.2
      ],
      "g": 1,
-     "cy": 0.55
+     "cy": 0.6
     }
    ],
    "panel": {
     "type": "steps",
-    "title": "NO SIGNED TIMES, NO MONEY",
+    "title": "NO SIGNATURE? USE ELD LOGS AND GPS PHOTO",
     "items": [
      [
       "1",

@@ -54,19 +54,19 @@
    "say": "For CDL drivers, the paper waiver ended *October* *eleventh*. Now your *state record* is what counts.",
    "clips": [
     {
-     "id": "7579338",
-     "t": 1,
+     "id": "31130648",
+     "t": 13.8,
      "cx": [
-      0.5,
-      0.5
+      0.33,
+      0.33
      ],
      "w": 1,
      "z": [
-      1,
-      1.05
+      1.15,
+      1.2189999999999999
      ],
      "g": 1,
-     "cy": 0.3
+     "cy": 0.6
     },
     {
      "id": "7714372",
@@ -107,19 +107,19 @@
    "say": "If one digit is wrong and your exam never posts, you show up as *not certified*.",
    "clips": [
     {
-     "id": "6685044",
-     "t": 6,
+     "id": "5434332",
+     "t": 20,
      "cx": [
-      0.6,
-      0.65
+      0.5,
+      0.5
      ],
      "w": 1,
      "z": [
-      1.3,
-      1.4
+      1.0,
+      1.06
      ],
      "g": 1,
-     "cy": 0.4
+     "cy": 0.5
     }
    ],
    "panel": {
@@ -156,19 +156,19 @@
    "say": "No medical card was the *number one* reason drivers were parked at Roadcheck this year.",
    "clips": [
     {
-     "id": "31130486",
-     "t": 1,
+     "id": "18372575",
+     "t": 0.3,
      "cx": [
       0.45,
-      0.5
+      0.45
      ],
      "w": 1,
      "z": [
       1.2,
-      1.3
+      1.272
      ],
      "g": 1,
-     "cy": 0.5
+     "cy": 0.7
     }
    ],
    "panel": {
@@ -198,26 +198,26 @@
      ],
      "w": 1,
      "z": [
-      1,
-      1.05
+      1.0,
+      1.06
      ],
      "g": 1,
      "cy": 0.3
     },
     {
-     "id": "7579338",
-     "t": 15.5,
+     "id": "8478946",
+     "t": 0.5,
      "cx": [
-      0.5,
-      0.5
+      0.45,
+      0.45
      ],
      "w": 1,
      "z": [
-      1.1,
-      1.2
+      1.0,
+      1.06
      ],
      "g": 1,
-     "cy": 0.33
+     "cy": 0.6
     }
    ],
    "panel": {
@@ -226,7 +226,7 @@
     "items": [
      [
       "1",
-      "Ask the examiner: does my name, birth|date and license number match my CDL?"
+      "Ask the examiner: do my name, birth date,|state and license number match my CDL?"
      ],
      [
       "2",
@@ -251,16 +251,16 @@
    "say": "*Two*. Call your state licensing agency and ask, is my medical certification *posted*?",
    "clips": [
     {
-     "id": "6685044",
-     "t": 10.5,
+     "id": "5434332",
+     "t": 25.2,
      "cx": [
-      0.62,
-      0.6
+      0.5,
+      0.5
      ],
      "w": 1,
      "z": [
-      1.15,
-      1.25
+      1.0,
+      1.06
      ],
      "g": 1,
      "cy": 0.45
@@ -272,7 +272,7 @@
     "items": [
      [
       "1",
-      "Ask the examiner: does my name, birth|date and license number match my CDL?"
+      "Ask the examiner: do my name, birth date,|state and license number match my CDL?"
      ],
      [
       "2",
@@ -318,7 +318,7 @@
     "items": [
      [
       "1",
-      "Ask the examiner: does my name, birth|date and license number match my CDL?"
+      "Ask the examiner: do my name, birth date,|state and license number match my CDL?"
      ],
      [
       "2",
@@ -349,28 +349,28 @@
       0.5,
       0.5
      ],
-     "w": 0.75,
+     "w": 0.6,
      "z": [
       1,
-      1.05
+      1.06
      ],
      "g": 1,
      "cy": 0.5
     },
     {
-     "id": "34479231",
-     "t": 5,
+     "id": "30116749",
+     "t": 2,
      "cx": [
       0.5,
       0.5
      ],
      "w": 1,
      "z": [
-      1,
-      1.05
+      1.1,
+      1.1660000000000001
      ],
      "g": 1,
-     "cy": 0.55
+     "cy": 0.6
     }
    ],
    "panel": {

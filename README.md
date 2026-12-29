@@ -12,6 +12,15 @@ Owner: "Stop posting videos like that. This is not good video for truck drivers.
 - 30-45 seconds. Give each video of a day its own accent colour, topic group and panel mix. US trucks only: the blue cab-over in Pexels 66850xx is European, show only its cab interior or the mechanic, never its front.
 - Already made on 2026-12-29, do not repeat for 60 days: paper medical card, brake stroke, cost per mile / break-even rate, detention pay, IFTA renewal, revoked ELDs.
 
+### Owner confirmed the model (2026-12-29)
+"If videos like these are posted it is better. Think this way, and post videos like these every day." The model is the six Reels of 2026-12-29 (IFTA, medical card, revoked ELDs, break-even, brakes, detention). Every daily run makes this kind, nothing else.
+### How to think of a topic
+1. Start from a driver's bad day: parked by an inspector, a load that paid nothing, a missed deadline, a broker who does not answer, a breakdown at night. Pick the problem, then the steps that prevent or fix it.
+2. Check the calendar and news first: a deadline or rule in the next 45 days beats an evergreen topic.
+3. Say one new thing: a number, limit, phone number, form name or exact sentence the driver can use.
+4. The five of a day mix: a deadline or rule, money, equipment or inspection, paperwork or hours, safety or fraud.
+Idea bank (check the source and history.md first, delete a line when it is made): UCR 2027 registration; Form 2290 for a truck first used in winter; annual Clearinghouse query for small fleets; DataQs, how to challenge a wrong violation; 8/2 and 7/3 split sleeper worked example; 30-minute break, what counts; adverse driving conditions, when it applies; personal conveyance, yes and no list; paper logs when the ELD fails, the 8-day rule; tire tread and pressure limits; working load limit, how many straps; 5th wheel and coupling check; diesel gelling, before and after; tire chain rules by state; stopping in black ice; double-brokering warning signs; checking a broker's authority and bond; rate confirmation traps; lumper receipts; fuel cost per mile by speed; IFTA fuel receipt rules; what to do in the first 10 minutes after a crash; annual inspection paper; bypass and weigh station rules; parking plan before the 14th hour.
+
 ## Make a video
     pip install --break-system-packages bpy==5.1.2 opencv-python-headless pillow numpy
     OUT=/tmp/work python3 templates/brake/scene.py test   # 5 test frames, look at them first
@@ -43,7 +52,7 @@ Clips: Pexels licence. Find pages with WebSearch, get the videos.pexels.com link
 Look at every clip before using it: real US trucks, no visible brand as the subject, nobody shown in a bad light.
 3D is only for diagrams.
 
-## Entertainment formats (REQUIRED from 2026-12-27)
+## RETIRED, DO NOT USE: entertainment formats (2026-12-27 to 12-28, rejected by the owner)
 The owner rejected the reels of 12-25..12-27: they all looked alike (same drone shots of trucks, same captions, same music) and only gave information. Every Reel now needs an idea people would send to a friend, and its own world.
     python3 templates/formats/build.py spec.json CLIPS_DIR VOICE_DIR out.mp4     (examples: templates/formats/examples/*.json)
 Styles, each with its own font, colour grade, layout and music:

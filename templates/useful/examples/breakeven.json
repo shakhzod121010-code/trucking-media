@@ -208,19 +208,34 @@
    "say": "*Step* *three*. Count the *empty* miles. You're paid for five hundred, but you drive six hundred.",
    "clips": [
     {
-     "id": "14554258",
-     "t": 0.6,
+     "id": "18372583",
+     "t": 0.2,
      "cx": [
-      0.45,
-      0.45
+      0.55,
+      0.55
      ],
-     "w": 1,
+     "w": 0.62,
      "z": [
-      1.3,
-      1.3780000000000001
+      1.15,
+      1.2075
      ],
      "g": 1,
-     "cy": 0.5
+     "cy": 0.6
+    },
+    {
+     "id": "31885444",
+     "t": 1,
+     "cx": [
+      0.3,
+      0.3
+     ],
+     "w": 0.38,
+     "z": [
+      1.45,
+      1.5
+     ],
+     "g": 1,
+     "cy": 0.55
     }
    ],
    "panel": {
@@ -256,19 +271,19 @@
    "say": "So here, anything under {two seventy-five|$2.75} a loaded mile *loses* money. A load that looks good can still *cost* you.",
    "clips": [
     {
-     "id": "34587727",
-     "t": 1.2,
+     "id": "18749847",
+     "t": 58,
      "cx": [
-      0.55,
-      0.55
+      0.45,
+      0.45
      ],
      "w": 1,
      "z": [
-      1.1,
-      1.1660000000000001
+      1.2,
+      1.26
      ],
      "g": 1,
-     "cy": 0.65
+     "cy": 0.6
     }
    ],
    "panel": {
@@ -311,19 +326,19 @@
    "say": "*Save* this. Run your own numbers tonight, and know when to say *no*.",
    "clips": [
     {
-     "id": "14554258",
-     "t": 7,
+     "id": "29059436",
+     "t": 12,
      "cx": [
-      0.52,
-      0.52
+      0.5,
+      0.5
      ],
      "w": 1,
      "z": [
       1.3,
-      1.3780000000000001
+      1.3650000000000002
      ],
      "g": 1,
-     "cy": 0.5
+     "cy": 0.45
     }
    ],
    "panel": {

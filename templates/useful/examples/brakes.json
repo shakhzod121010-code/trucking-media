@@ -1,0 +1,334 @@
+{
+ "tag": "BRAKE CHECK",
+ "accent": [
+  255,
+  140,
+  40
+ ],
+ "key": -2,
+ "lines": [
+  {
+   "say": "Two bad brakes out of *ten*. That's all it takes to get your truck *parked*.",
+   "clips": [
+    {
+     "id": "35210505",
+     "t": 1,
+     "cx": [
+      0.4,
+      0.45
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.1
+     ],
+     "g": 1,
+     "cy": 0.68
+    }
+   ],
+   "panel": {
+    "type": "axles",
+    "title": "5-AXLE COMBINATION: 10 BRAKES",
+    "bad": [
+     [
+      4,
+      0.7
+     ],
+     [
+      7,
+      1.3
+     ]
+    ],
+    "foot": "2 of 10 = OUT OF SERVICE",
+    "t": 1.9
+   },
+   "src": "Source: CVSA out-of-service criteria; CVSA International Roadcheck 2026",
+   "gap": 0.18,
+   "hit": 1.3
+  },
+  {
+   "say": "It's the *twenty percent* rule. And brakes were the number one vehicle problem at Roadcheck *again*.",
+   "clips": [
+    {
+     "id": "35210503",
+     "t": 6.6,
+     "cx": [
+      0.4,
+      0.35
+     ],
+     "w": 1,
+     "z": [
+      1.3,
+      1.4
+     ],
+     "g": 1,
+     "cy": 0.65
+    }
+   ],
+   "panel": {
+    "type": "big",
+    "title": "ROADCHECK 2026: VEHICLE OUT-OF-SERVICE VIOLATIONS",
+    "num": "39%",
+    "bar": 0.39,
+    "label": "were brake violations: 5,451 of them.|Tires were next at 21%.",
+    "col": [
+     255,
+     86,
+     72
+    ]
+   },
+   "src": "Source: CVSA out-of-service criteria; CVSA International Roadcheck 2026",
+   "gap": 0.18
+  },
+  {
+   "say": "Here's how to check yours. Park *level*, *chock* the wheels, release the spring brakes.",
+   "clips": [
+    {
+     "id": "35210505",
+     "t": 14,
+     "cx": [
+      0.45,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.05
+     ],
+     "g": 1,
+     "cy": 0.7
+    }
+   ],
+   "panel": {
+    "type": "steps",
+    "title": "MEASURE YOUR PUSHROD STROKE",
+    "items": [
+     [
+      "1",
+      "Level ground. Chock the wheels first.|Then release the spring brakes."
+     ],
+     [
+      "2",
+      "Air at 90 to 100 PSI.|Engine off."
+     ],
+     [
+      "3",
+      "Mark every pushrod|at the chamber."
+     ]
+    ],
+    "on": 0,
+    "at": [
+     0.8,
+     99,
+     99
+    ]
+   },
+   "src": "Source: CVSA brake inspection procedure; 49 CFR 393.47",
+   "gap": 0.18
+  },
+  {
+   "say": "Air at {ninety to a hundred PSI|90 to 100 PSI}. Engine *off*. Then *mark* every pushrod at the chamber.",
+   "clips": [
+    {
+     "id": "6685053",
+     "t": 4,
+     "cx": [
+      0.88,
+      0.9
+     ],
+     "w": 1,
+     "z": [
+      1.6,
+      1.7
+     ],
+     "g": 1,
+     "cy": 0.55
+    }
+   ],
+   "panel": {
+    "type": "steps",
+    "title": "MEASURE YOUR PUSHROD STROKE",
+    "items": [
+     [
+      "1",
+      "Level ground. Chock the wheels first.|Then release the spring brakes."
+     ],
+     [
+      "2",
+      "Air at 90 to 100 PSI.|Engine off."
+     ],
+     [
+      "3",
+      "Mark every pushrod|at the chamber."
+     ]
+    ],
+    "on": 2,
+    "at": [
+     0,
+     0,
+     "s3"
+    ]
+   },
+   "src": "Source: CVSA brake inspection procedure; 49 CFR 393.47",
+   "gap": 0.18
+  },
+  {
+   "say": "Have a helper *hold* the brake pedal down. Measure how far the mark *moved*.",
+   "clips": [
+    {
+     "id": "6685044",
+     "t": 1.5,
+     "cx": [
+      0.55,
+      0.6
+     ],
+     "w": 1,
+     "z": [
+      1.1,
+      1.2
+     ],
+     "g": 1,
+     "cy": 0.6
+    }
+   ],
+   "panel": {
+    "type": "push",
+    "title": "STEP 4: FULL BRAKE APPLICATION",
+    "stage": 1,
+    "t": 1.4
+   },
+   "src": "Source: CVSA brake inspection procedure; 49 CFR 393.47",
+   "gap": 0.18
+  },
+  {
+   "say": "Type *thirty* chamber, two inches is the limit. Long stroke, two and a half. Type twenty or twenty-four, one and three quarters.",
+   "clips": [
+    {
+     "id": "35210505",
+     "t": 24,
+     "cx": [
+      0.35,
+      0.3
+     ],
+     "w": 1,
+     "z": [
+      1.2,
+      1.3
+     ],
+     "g": 1,
+     "cy": 0.72
+    }
+   ],
+   "panel": {
+    "type": "table",
+    "title": "MAXIMUM STROKE, CLAMP-TYPE CHAMBERS",
+    "head": [
+     "Chamber",
+     "Limit",
+     ""
+    ],
+    "xs": [
+     70,
+     640,
+     900
+    ],
+    "rows": [
+     [
+      "Type 30",
+      "2\""
+     ],
+     [
+      "Type 30 long stroke",
+      "2½\""
+     ],
+     [
+      "Type 20 / 24 standard",
+      "1¾\""
+     ]
+    ],
+    "at": [
+     0.3,
+     "s2",
+     "s3"
+    ]
+   },
+   "src": "Source: CVSA brake inspection procedure; 49 CFR 393.47",
+   "gap": 0.18
+  },
+  {
+   "say": "Over the limit? Don't just tighten an *automatic* slack adjuster. Something is *worn* or broken. Get it repaired before you roll.",
+   "clips": [
+    {
+     "id": "6685032",
+     "t": 3,
+     "cx": [
+      0.82,
+      0.84
+     ],
+     "w": 1,
+     "z": [
+      1.5,
+      1.6
+     ],
+     "g": 1,
+     "cy": 0.5
+    }
+   ],
+   "panel": {
+    "type": "steps",
+    "title": "OVER THE LIMIT?",
+    "items": [
+     [
+      "X",
+      "Do not just tighten an automatic|slack adjuster"
+     ],
+     [
+      "1",
+      "Find out why it is not adjusting"
+     ],
+     [
+      "2",
+      "Repair it before you roll"
+     ]
+    ],
+    "at": [
+     "s2",
+     "s3",
+     "s4"
+    ]
+   },
+   "src": "Source: 49 CFR 396, Appendix A",
+   "gap": 0.18
+  },
+  {
+   "say": "*Save* this, and check them before an inspector does.",
+   "clips": [
+    {
+     "id": "35210503",
+     "t": 0.3,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.05
+     ],
+     "g": 1,
+     "cy": 0.55
+    }
+   ],
+   "panel": {
+    "type": "axles",
+    "title": "KNOW ALL 10 BEFORE YOU ROLL",
+    "bad": [],
+    "foot": " ",
+    "t": 9
+   },
+   "src": "Source: CVSA out-of-service criteria; CVSA International Roadcheck 2026",
+   "gap": 0.18
+  }
+ ],
+ "speed": 1.06
+}

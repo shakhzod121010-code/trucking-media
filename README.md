@@ -6,7 +6,9 @@ Owner: "Stop posting videos like that. This is not good video for truck drivers.
 - Every Reel gives a working driver, owner-operator, dispatcher or small carrier something to DO that saves money, time, a violation, a breakdown or a claim, or keeps them safe. No comedy, dogs, kids, slang, talking objects, what-if stories or trivia.
 - Benefit line first: "After this video, a driver will ____ and it saves/prevents ____." Vague = drop it.
 - The screen teaches: numbered steps, checklist, big numbers, simple diagram, source line. Readable without sound. Checklist Reels end with "Save this".
-- Builder: templates/useful/build.py (being added 2026-12-29 in the owner's chat; run `git pull` again before your first render). Its examples are the model.
+- Builder: `python3 templates/useful/build.py spec.json CLIPS_DIR VOICE_DIR out.mp4`. Model specs: templates/useful/examples/{medcard,brakes,breakeven,detention}.json. Real footage on top, spoken words in the band, a teaching panel below.
+- Panel types: steps (numbered list, `on` = step lit now, `at` = appear times), big (one number), table, calc (rows and a total), flow (chain with a broken link), card (document mock, always marked EXAMPLE, with a stamp), msg (text message to copy), time (timeline with money), axles (10 brakes from above), push (brake stroke). Times: seconds, or "s2+0.5" = 0.5 s after sentence 2 starts. Add a new panel type when a topic needs its own diagram.
+- 30-45 seconds. Give each video of a day its own accent colour, topic group and panel mix. US trucks only: the blue cab-over in Pexels 66850xx is European, show only its cab interior or the mechanic, never its front.
 - RESERVED on 2026-12-29 by the owner's chat, do not make these: roadside inspection out-of-service items; cost per mile / lowest rate to accept; detention time and pay.
 
 ## Make a video

@@ -1,0 +1,404 @@
+{
+ "tag": "CDL DRIVERS",
+ "accent": [
+  80,
+  200,
+  255
+ ],
+ "key": 0,
+ "lines": [
+  {
+   "say": "Your paper medical card is *no longer proof* at the roadside.",
+   "clips": [
+    {
+     "id": "7714292",
+     "t": 0.6,
+     "cx": [
+      0.8,
+      0.75
+     ],
+     "w": 1,
+     "z": [
+      1.25,
+      1.35
+     ],
+     "g": 1,
+     "cy": 0.45
+    }
+   ],
+   "panel": {
+    "type": "card",
+    "title": "MEDICAL EXAMINER'S CERTIFICATE",
+    "rows": [
+     [
+      "Driver",
+      "J. Sample"
+     ],
+     [
+      "License",
+      "CDL, Class A"
+     ],
+     [
+      "Expires",
+      "08 / 2028"
+     ]
+    ],
+    "stamp": "NOT PROOF",
+    "t": 0.9
+   },
+   "src": "CDL and CLP holders, since Oct. 12, 2026. Exception: Alaska-licensed drivers.",
+   "gap": 0.18,
+   "hit": 0.9
+  },
+  {
+   "say": "For CDL drivers, the paper waiver ended *October* *eleventh*. Now your *state record* is what counts.",
+   "clips": [
+    {
+     "id": "7579338",
+     "t": 1,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.05
+     ],
+     "g": 1,
+     "cy": 0.3
+    },
+    {
+     "id": "7714372",
+     "t": 0.5,
+     "cx": [
+      0.45,
+      0.55
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.05
+     ],
+     "g": 1,
+     "cy": 0.5
+    }
+   ],
+   "panel": {
+    "type": "flow",
+    "title": "HOW YOUR MEDICAL REACHES THE OFFICER",
+    "nodes": [
+     "Medical examiner sends your result",
+     "FMCSA National Registry",
+     "State licensing agency record",
+     "Officer checks your record"
+    ],
+    "at": [
+     0.3,
+     "s2-0.4",
+     "s2+0.2",
+     "s2+0.8"
+    ]
+   },
+   "src": "Source: FMCSA National Registry, Driver FAQs; Federal Register, Oct. 8, 2026",
+   "gap": 0.18
+  },
+  {
+   "say": "If one digit is wrong and your exam never posts, you show up as *not certified*.",
+   "clips": [
+    {
+     "id": "6685044",
+     "t": 6,
+     "cx": [
+      0.6,
+      0.65
+     ],
+     "w": 1,
+     "z": [
+      1.3,
+      1.4
+     ],
+     "g": 1,
+     "cy": 0.4
+    }
+   ],
+   "panel": {
+    "type": "flow",
+    "title": "HOW YOUR MEDICAL REACHES THE OFFICER",
+    "nodes": [
+     "Medical examiner sends your result",
+     [
+      "FMCSA National Registry",
+      "Held: details do not match"
+     ],
+     [
+      "State licensing agency record",
+      "Not posted"
+     ],
+     [
+      "Officer checks your record",
+      "NOT CERTIFIED"
+     ]
+    ],
+    "at": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "broken": 0,
+    "tb": 1.0
+   },
+   "src": "Source: FMCSA National Registry, Driver FAQs; Federal Register, Oct. 8, 2026",
+   "gap": 0.18
+  },
+  {
+   "say": "No medical card was the *number one* reason drivers were parked at Roadcheck this year.",
+   "clips": [
+    {
+     "id": "31130486",
+     "t": 1,
+     "cx": [
+      0.45,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1.2,
+      1.3
+     ],
+     "g": 1,
+     "cy": 0.5
+    }
+   ],
+   "panel": {
+    "type": "big",
+    "title": "ROADCHECK 2026: DRIVER OUT-OF-SERVICE VIOLATIONS",
+    "num": "27%",
+    "bar": 0.27,
+    "label": "No medical card: 1,072 violations.|More than hours of service.",
+    "col": [
+     255,
+     86,
+     72
+    ]
+   },
+   "src": "Source: CVSA International Roadcheck 2026 results",
+   "gap": 0.18
+  },
+  {
+   "say": "So after every physical, do this. *One*. Ask the examiner to check your name, birth date and license number against your *license*.",
+   "clips": [
+    {
+     "id": "7579338",
+     "t": 8.5,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.05
+     ],
+     "g": 1,
+     "cy": 0.3
+    },
+    {
+     "id": "7579338",
+     "t": 15.5,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1.1,
+      1.2
+     ],
+     "g": 1,
+     "cy": 0.33
+    }
+   ],
+   "panel": {
+    "type": "steps",
+    "title": "AFTER EVERY DOT PHYSICAL",
+    "items": [
+     [
+      "1",
+      "Ask the examiner: does my name, birth|date and license number match my CDL?"
+     ],
+     [
+      "2",
+      "Call your state licensing agency:|\"Is my medical certification posted?\""
+     ],
+     [
+      "3",
+      "Not posted? Examiner corrects it and|resubmits. FMCSA help: 617-494-3003"
+     ]
+    ],
+    "on": 0,
+    "at": [
+     0.6,
+     99,
+     99
+    ]
+   },
+   "src": "Source: FMCSA National Registry, Driver FAQs; Federal Register, Oct. 8, 2026",
+   "gap": 0.18
+  },
+  {
+   "say": "*Two*. Call your state licensing agency and ask, is my medical certification *posted*?",
+   "clips": [
+    {
+     "id": "6685044",
+     "t": 10.5,
+     "cx": [
+      0.62,
+      0.6
+     ],
+     "w": 1,
+     "z": [
+      1.15,
+      1.25
+     ],
+     "g": 1,
+     "cy": 0.45
+    }
+   ],
+   "panel": {
+    "type": "steps",
+    "title": "AFTER EVERY DOT PHYSICAL",
+    "items": [
+     [
+      "1",
+      "Ask the examiner: does my name, birth|date and license number match my CDL?"
+     ],
+     [
+      "2",
+      "Call your state licensing agency:|\"Is my medical certification posted?\""
+     ],
+     [
+      "3",
+      "Not posted? Examiner corrects it and|resubmits. FMCSA help: 617-494-3003"
+     ]
+    ],
+    "on": 1,
+    "at": [
+     0,
+     0,
+     99
+    ]
+   },
+   "src": "Source: FMCSA National Registry, Driver FAQs; Federal Register, Oct. 8, 2026",
+   "gap": 0.18
+  },
+  {
+   "say": "*Three*. Not posted? The examiner has to correct it and *resubmit*. Still stuck, call FMCSA.",
+   "clips": [
+    {
+     "id": "7579338",
+     "t": 2.5,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1.05,
+      1.12
+     ],
+     "g": 1,
+     "cy": 0.32
+    }
+   ],
+   "panel": {
+    "type": "steps",
+    "title": "AFTER EVERY DOT PHYSICAL",
+    "items": [
+     [
+      "1",
+      "Ask the examiner: does my name, birth|date and license number match my CDL?"
+     ],
+     [
+      "2",
+      "Call your state licensing agency:|\"Is my medical certification posted?\""
+     ],
+     [
+      "3",
+      "Not posted? Examiner corrects it and|resubmits. FMCSA help: 617-494-3003"
+     ]
+    ],
+    "on": 2,
+    "at": [
+     0,
+     0,
+     0
+    ]
+   },
+   "src": "Source: FMCSA National Registry, Driver FAQs; Federal Register, Oct. 8, 2026",
+   "gap": 0.18
+  },
+  {
+   "say": "Get your exam *well before* the old one expires, so there's time to fix a mistake. *Save* this for your next physical.",
+   "clips": [
+    {
+     "id": "34479229b",
+     "t": 0,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "w": 0.75,
+     "z": [
+      1,
+      1.05
+     ],
+     "g": 1,
+     "cy": 0.5
+    },
+    {
+     "id": "34479231",
+     "t": 5,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "w": 1,
+     "z": [
+      1,
+      1.05
+     ],
+     "g": 1,
+     "cy": 0.55
+    }
+   ],
+   "panel": {
+    "type": "steps",
+    "title": "KEEP IN MIND",
+    "items": [
+     [
+      "!",
+      "Book the exam well before it expires"
+     ],
+     [
+      "!",
+      "Ask for a paper copy for your records"
+     ],
+     [
+      "!",
+      "Non-CDL drivers still carry the paper card"
+     ]
+    ],
+    "at": [
+     0,
+     1.2,
+     2.4
+    ]
+   },
+   "src": "Source: FMCSA National Registry, Driver FAQs; Federal Register, Oct. 8, 2026",
+   "gap": 0.18
+  }
+ ],
+ "speed": 1.1
+}

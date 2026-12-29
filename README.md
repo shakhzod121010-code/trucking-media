@@ -10,7 +10,7 @@ Owner: "Stop posting videos like that. This is not good video for truck drivers.
 - Panel types: steps (numbered list, `on` = step lit now, `at` = appear times), big (one number), table, calc (rows and a total), flow (chain with a broken link), card (document mock, always marked EXAMPLE, with a stamp), msg (text message to copy), time (timeline with money), axles (10 brakes from above), push (brake stroke). Times: seconds, or "s2+0.5" = 0.5 s after sentence 2 starts. Add a new panel type when a topic needs its own diagram.
 - Footage rule: check full-size frames for company names, DOT numbers and plates (truck doors, trailers) and swap or blur them. Never use one clip in two videos of the same day. Brake limits: say "Type 30 long stroke" and "standard 20/24", because long-stroke 20/24 chambers differ.
 - 30-45 seconds. Give each video of a day its own accent colour, topic group and panel mix. US trucks only: the blue cab-over in Pexels 66850xx is European, show only its cab interior or the mechanic, never its front.
-- RESERVED on 2026-12-29 by the owner's chat, do not make these: roadside inspection out-of-service items; cost per mile / lowest rate to accept; detention time and pay.
+- Already made on 2026-12-29, do not repeat for 60 days: paper medical card, brake stroke, cost per mile / break-even rate, detention pay, IFTA renewal, revoked ELDs.
 
 ## Make a video
     pip install --break-system-packages bpy==5.1.2 opencv-python-headless pillow numpy

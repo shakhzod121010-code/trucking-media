@@ -69,6 +69,7 @@ def P_table(p,u,s):        # head [..], rows [[..]], on = lit row(s) with times
     im,d=base(); title(d,p["title"]); xs=p.get("xs",[60,470,770]); [d.text((x,106),h_,font=F("Bold",36),fill=AC,anchor="lm") for x,h_ in zip(xs,p["head"])]; h=min(130,(PH-150)//len(p["rows"]))
     for i,r in enumerate(p["rows"]):
         a=ease(u,p.get("at",[0]*9)[i]); y=140+i*h; d.rounded_rectangle((40,y,1040,y+h-12),18,fill=mix(CARD,(52,62,86),a)); [d.text((x,y+(h-12)/2),c,font=fit(c,"Black" if j else "SemiBold",62 if j else 46,390 if j==0 else 280),fill=mix(MU,TX if j==0 else RED if c.startswith(('Lose','OUT')) else AC,a),anchor="lm") for j,(x,c) in enumerate(zip(xs,r))]
+    if p.get("foot"): d.text((60,140+len(p["rows"])*h+44),p["foot"],font=fit(p["foot"],"Bold",44,960),fill=TX,anchor="lm")
     return im
 def P_calc(p,u,s):         # rows [[label,value,time]], total [label,value,time]
     im,d=base(); title(d,p["title"]); n_=len(p["rows"]); h=min(100,(PH-230)//n_)
@@ -94,8 +95,8 @@ def P_card(p,u,s):         # mock paper document with a stamp
     im,d=base(); d.rounded_rectangle((90,30,990,PH-30),18,fill=(240,238,228)); d.text((540,82),p["title"],font=fit(p["title"],"Black",42,840),fill=(40,44,56),anchor="mm"); d.line((130,116,950,116),fill=(150,150,145),width=3)
     for i,(l,v,*t_) in enumerate(p["rows"]):
         if t_ and u<t_[0]: continue
-        y=166+i*76; d.text((130,y),l,font=F("Medium",32),fill=(110,112,118),anchor="lm"); d.text((470,y),v,font=F("SemiBold",36),fill=(40,44,56),anchor="lm")
-    d.text((130,PH-62),"EXAMPLE",font=F("Bold",28),fill=(170,168,160),anchor="lm"); a=ease(u,p.get("t",1),.18)
+        y=166+i*p.get("rh",76); d.text((130,y),l,font=F("Medium",32),fill=(74,78,88),anchor="lm"); d.text((470,y),v,font=fit(v,"SemiBold",36,500),fill=(40,44,56),anchor="lm")
+    d.text((130,PH-62),p.get("note","EXAMPLE"),font=F("Bold",28),fill=(112,110,102),anchor="lm"); a=ease(u,p.get("t",1),.18) if p.get("stamp") else 0
     if a>0:
         f=fit(p["stamp"],"Black",84,760); w=int(f.getlength(p["stamp"]))+80; st=Image.new("RGBA",(w,150),(0,0,0,0)); q=ImageDraw.Draw(st); q.rounded_rectangle((5,5,w-6,144),18,fill=(240,238,228,215),outline=(214,40,32,255),width=10); q.text((w/2,75),p["stamp"],font=f,fill=(214,40,32,255),anchor="mm"); z=1+.5*(1-a); st=st.resize((int(w*z),int(150*z))).rotate(9,expand=True,resample=Image.BICUBIC); im.paste(st,(540-st.width//2,p.get("sy",330)-st.height//2),st)
     return im
@@ -136,6 +137,46 @@ def P_push(p,u,s):         # brake chamber: pushrod moves out, a ruler shows the
     if st==0: d.text((400,220),"Mark the pushrod here",font=F("Bold",42),fill=AC,anchor="lm"); d.line((420,244,374,272),fill=AC,width=5)
     elif mv>=149: d.text((400,220),"Measure this distance",font=F("Bold",42),fill=TX,anchor="lm"); d.text((540,404),"STROKE",font=F("Black",44),fill=AC,anchor="lm")
     return im
+def P_domain(p,u,s):       # real vs look-alike email domain; a, b = [before, differing part, after]; t = when the fake appears
+    im,d=base(); title(d,p["title"]); f=F("Bold",52)
+    for k_,(lab,key,col,t_,y) in enumerate([("REAL","a",GR,0,90),("FAKE","b",RED,p.get("t",1),310)]):
+        al=ease(u,t_)
+        if al<=0: continue
+        d.rounded_rectangle((44,y,1036,y+190),22,fill=mix(BG,CARD,al)); d.text((80,y+44),lab,font=F("Black",40),fill=mix(BG,col,al),anchor="lm"); x=80
+        for j,q in enumerate(p[key]):
+            w=f.getlength(q)
+            if j==1: d.rounded_rectangle((x-2,y+92,x+w+2,y+164),10,fill=mix(BG,col,al))
+            d.text((x,y+128),q,font=f,fill=mix(BG,BG if j==1 else TX,al),anchor="lm"); x+=w
+    a=ease(u,p.get("t",1)+.5); d.text((60,548),p["foot"],font=fit(p["foot"],"Black",48,960),fill=mix(BG,AC,a),anchor="lm"); return im
+def P_tires(p,u,s):        # top view of a tandem tractor, the four chained drive tires light up at time t
+    im=Image.new("RGB",(W*2,PH*2),BG); d=ImageDraw.Draw(im); r=lambda b,c,q=10: d.rounded_rectangle([v*2 for v in b],q*2,fill=c)
+    r((160,215,400,375),(120,140,175),30); r((390,255,930,335),(66,78,104),8)
+    for ax in (235,):
+        r((ax-6,180,ax+6,410),(90,100,120),2); r((ax-42,150,ax+42,196),(90,100,120)); r((ax-42,394,ax+42,440),(90,100,120))
+    on=u>=p.get("t",.6)
+    for ax in (700,850):
+        r((ax-7,150,ax+7,440),(90,100,120),2)
+        for y in (138,196,348,406):
+            outer=y in (138,406); lit=on and outer
+            r((ax-64,y,ax+64,y+52),AC if lit else (90,100,120),12)
+            if lit:
+                for q in range(-48,49,24): d.line([v*2 for v in (ax+q-10,y+4,ax+q+10,y+48)],fill=BG,width=8); d.line([v*2 for v in (ax+q+10,y+4,ax+q-10,y+48)],fill=BG,width=8)
+    im=im.resize((W,PH),Image.LANCZOS); d=ImageDraw.Draw(im); title(d,p["title"]); d.text((235,480),"STEER",font=F("Bold",34),fill=MU,anchor="mm"); d.text((775,480),"DRIVE",font=F("Bold",34),fill=AC,anchor="mm")
+    a=ease(u,p.get("t",.6)+.3); d.text((540,552),p["foot"],font=fit(p["foot"],"Black",50,960),fill=mix(BG,TX,a),anchor="mm"); return im
+def P_extend(p,u,s):       # rows [[label, old, new, t]]: a clock bar that grows from old to new hours
+    im,d=base(); title(d,p["title"]); mx=p.get("max",16); X=lambda h:60+820*h/mx
+    for i,(lab,old,new,t_) in enumerate(p["rows"]):
+        y=100+i*200; d.text((60,y+20),lab,font=F("SemiBold",44),fill=TX,anchor="lm"); d.rounded_rectangle((60,y+60,X(old),y+140),16,fill=(84,98,130)); d.text((X(old)-24,y+100),f"{old} h",font=F("Black",52),fill=TX,anchor="rm")
+        e=ease(u,t_,.7)
+        if e>0: d.rounded_rectangle((X(old)+8,y+60,X(old)+8+max(4,(X(new)-X(old))*e),y+140),12,fill=AC)
+        if e>.8: d.text(((X(old)+X(new))/2+8,y+100),f"+{new-old}",font=F("Black",52),fill=BG,anchor="mm"); d.text((X(new)+28,y+100),str(new),font=F("Black",72),fill=AC,anchor="lm")
+    if p.get("foot"): d.text((60,540),p["foot"],font=fit(p["foot"],"Bold",44,960),fill=MU,anchor="lm")
+    return im
+def P_alert(p,u,s):        # big headline + an incoming (grey, left) message marked as an example
+    im,d=base(); [d.text((60,62+j*86),l,font=fit(l,"Black",76,940),fill=AC if j else TX,anchor="lm") for j,l in enumerate(p["head"])]; ls=p["text"].split("|"); h=len(ls)*58+50; y=220
+    d.rounded_rectangle((44,y,960,y+h),36,fill=(228,231,236)); d.polygon([(80,y+h-46),(20,y+h),(120,y+h-6)],fill=(228,231,236))
+    for j,l in enumerate(ls): d.text((84,y+54+j*58),l,font=fit(l,"SemiBold",44,840),fill=(28,32,44),anchor="lm")
+    d.text((60,y+h+44),p["foot"],font=F("Medium",34),fill=MU,anchor="lm"); return im
 PAN={k_[2:]:v for k_,v in list(globals().items()) if k_.startswith("P_")}
 def tr(o,s):               # "s2" or "s2+0.5" in any time field = start of sentence 2 of the line
     if isinstance(o,str) and re.fullmatch(r"s\d+([+-][\d.]+)?",o): m=re.match(r"s(\d+)(.*)",o); return s[min(int(m[1])-1,len(s)-1)]+float(m[2] or 0)

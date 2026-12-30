@@ -1,0 +1,309 @@
+{
+ "tag": "COLORADO CHAIN LAW",
+ "accent": [
+  110,
+  190,
+  255
+ ],
+ "key": -1,
+ "speed": 1.08,
+ "lines": [
+  {
+   "say": "Block a Colorado highway without chains? {One thousand dollars|$1,000} fine, plus surcharge.",
+   "clips": [
+    {
+     "id": "35860680",
+     "t": 1,
+     "cx": [
+      0.68,
+      0.68
+     ],
+     "cy": 0.42,
+     "z": [
+      1.45,
+      1.55
+     ],
+     "w": 1,
+     "g": 1
+    }
+   ],
+   "panel": {
+    "type": "big",
+    "title": "NO CHAINS AND YOU BLOCK THE ROAD",
+    "num": "$1,000",
+    "label": "Not chaining up when required: $500.|No chains on board: $100. Plus surcharges.",
+    "col": [
+     255,
+     86,
+     72
+    ]
+   },
+   "src": "Source: CDOT and Colorado State Patrol chain law pages",
+   "gap": 0.18,
+   "hit": 0.2
+  },
+  {
+   "say": "{September first|Sept 1} to {May thirty-first|May 31}, commercial trucks over {sixteen thousand pounds|16,000 lb} must *carry* chains on these routes.",
+   "clips": [
+    {
+     "id": "28344355",
+     "t": 0.1,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "cy": 0.66,
+     "z": [
+      1.0,
+      1.07
+     ],
+     "w": 1,
+     "g": 1.15
+    }
+   ],
+   "panel": {
+    "type": "steps",
+    "title": "COMMERCIAL, OVER 16,000 LB: SEPT 1 TO MAY 31",
+    "items": [
+     [
+      "•",
+      "I-70 west of Morrison (MP 259)"
+     ],
+     [
+      "•",
+      "US 40 west of Empire"
+     ],
+     [
+      "•",
+      "US 50 west of Salida"
+     ],
+     [
+      "•",
+      "US 160 west of Walsenburg"
+     ],
+     [
+      "•",
+      "US 285 west of Morrison"
+     ],
+     [
+      "•",
+      "CO 9, Frisco to Fairplay"
+     ],
+     [
+      "•",
+      "US 550, MP 0 to 130"
+     ]
+    ]
+   },
+   "src": "Source: CDOT and Colorado State Patrol chain law pages",
+   "gap": 0.18
+  },
+  {
+   "say": "At Level One, single drive axle tractor trailers chain all four drive tires. Other commercial trucks need chains or snow tires.",
+   "clips": [
+    {
+     "id": "35860680",
+     "t": 4.5,
+     "cx": [
+      0.68,
+      0.68
+     ],
+     "cy": 0.42,
+     "z": [
+      1.45,
+      1.55
+     ],
+     "w": 1,
+     "g": 1
+    }
+   ],
+   "panel": {
+    "type": "steps",
+    "title": "LEVEL 1 (CODE 17)",
+    "items": [
+     [
+      "1",
+      "Single drive axle combination:|chain all 4 drive tires"
+     ],
+     [
+      "2",
+      "Other commercial trucks:|chains or snow tires"
+     ]
+    ],
+    "at": [
+     0,
+     "s2"
+    ]
+   },
+   "src": "Source: CDOT and Colorado State Patrol chain law pages",
+   "gap": 0.18
+  },
+  {
+   "say": "Level Two: every commercial truck chains up. Tandem tractors chain *four* drive tires.",
+   "clips": [
+    {
+     "id": "30243328",
+     "t": 0.3,
+     "cx": [
+      0.45,
+      0.45
+     ],
+     "cy": 0.7,
+     "z": [
+      1.45,
+      1.552
+     ],
+     "w": 1,
+     "g": 1.15
+    }
+   ],
+   "panel": {
+    "type": "tires",
+    "title": "LEVEL 2: TANDEM TRACTOR",
+    "t": "s2",
+    "foot": "4 drive tires. Trailers need none."
+   },
+   "src": "Source: CDOT and Colorado State Patrol chain law pages",
+   "gap": 0.18
+  },
+  {
+   "say": "Single drive axle tractor trailer? Tire *cables* are not allowed.",
+   "clips": [
+    {
+     "id": "28344355",
+     "t": 4.5,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "cy": 0.68,
+     "z": [
+      1.6,
+      1.7
+     ],
+     "w": 1,
+     "g": 1.15
+    }
+   ],
+   "panel": {
+    "type": "steps",
+    "title": "SINGLE DRIVE AXLE COMBINATION",
+    "items": [
+     [
+      "X",
+      "No tire cables"
+     ],
+     [
+      "OK",
+      "4 tire chains, or 4 AutoSocks"
+     ],
+     [
+      "OK",
+      "Or auto chains, or sanders"
+     ]
+    ],
+    "at": [
+     0,
+     0.5,
+     1.0
+    ]
+   },
+   "src": "Source: CDOT and Colorado State Patrol chain law pages",
+   "gap": 0.18
+  },
+  {
+   "say": "Before you climb, lay out your chains, fix broken links, and check *COtrip* for the law in effect.",
+   "clips": [
+    {
+     "id": "29908893",
+     "t": 1,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "cy": 0.55,
+     "z": [
+      1.1,
+      1.177
+     ],
+     "w": 1,
+     "g": 1
+    }
+   ],
+   "panel": {
+    "type": "steps",
+    "title": "BEFORE THE CLIMB",
+    "items": [
+     [
+      "1",
+      "Lay out and count your chains"
+     ],
+     [
+      "2",
+      "Fix broken links"
+     ],
+     [
+      "3",
+      "Check COtrip.org or call 511"
+     ]
+    ],
+    "at": [
+     0.4,
+     1.6,
+     "s1+3.2"
+    ]
+   },
+   "src": "Source: CDOT and Colorado State Patrol chain law pages",
+   "gap": 0.18
+  },
+  {
+   "say": "*Save* this before your next mountain run.",
+   "clips": [
+    {
+     "id": "35860680",
+     "t": 7,
+     "cx": [
+      0.68,
+      0.68
+     ],
+     "cy": 0.42,
+     "z": [
+      1.45,
+      1.55
+     ],
+     "w": 1,
+     "g": 1
+    }
+   ],
+   "panel": {
+    "type": "steps",
+    "title": "SAVE THIS: COLORADO CHAINS",
+    "items": [
+     [
+      "1",
+      "Carry them Sept 1 to May 31"
+     ],
+     [
+      "2",
+      "Level 1: single drive combo chains 4"
+     ],
+     [
+      "3",
+      "Level 2: every commercial truck|chains up"
+     ],
+     [
+      "4",
+      "Single drive combo: no cables"
+     ],
+     [
+      "5",
+      "Fines: none on board $100, no chain-up|$500, blocked road $1,000, plus fees"
+     ]
+    ]
+   },
+   "src": "Source: CDOT and Colorado State Patrol chain law pages",
+   "gap": 0.18,
+   "tail": 1
+  }
+ ]
+}

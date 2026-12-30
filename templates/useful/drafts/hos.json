@@ -1,0 +1,248 @@
+{
+ "tag": "HOURS OF SERVICE",
+ "accent": [
+  255,
+  190,
+  40
+ ],
+ "key": 2,
+ "speed": 1.08,
+ "lines": [
+  {
+   "say": "Your *fourteen* is running out in a snowstorm? You may get up to *two* more hours.",
+   "clips": [
+    {
+     "id": "35064512",
+     "t": 3,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "cy": 0.43,
+     "z": [
+      1.0,
+      1.07
+     ],
+     "w": 1,
+     "g": 1.8
+    }
+   ],
+   "panel": {
+    "type": "big",
+    "title": "14 RUNNING OUT IN A SNOWSTORM?",
+    "num": "+2 hours?",
+    "label": "Adverse driving conditions rule.|Property-carrying drivers."
+   },
+   "src": "Source: 49 CFR 395.1(b)(1), 395.2; FMCSA HOS FAQ 11, 13, 15",
+   "gap": 0.18,
+   "hit": 0.1
+  },
+  {
+   "say": "Driving can go from eleven to up to *thirteen* hours, and the window from fourteen to up to *sixteen*.",
+   "clips": [
+    {
+     "id": "10348708",
+     "t": 4,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "cy": 0.55,
+     "z": [
+      1.05,
+      1.124
+     ],
+     "w": 1,
+     "g": 1.45
+    }
+   ],
+   "panel": {
+    "type": "extend",
+    "title": "UP TO 2 EXTRA HOURS",
+    "rows": [
+     [
+      "Driving time",
+      11,
+      13,
+      0.8
+     ],
+     [
+      "Driving window",
+      14,
+      16,
+      "s1+3.0"
+     ]
+    ]
+   },
+   "src": "Source: 49 CFR 395.1(b)(1), 395.2; FMCSA HOS FAQ 11, 13, 15",
+   "gap": 0.18
+  },
+  {
+   "say": "The catch. You and dispatch could not *reasonably* have known about it before you started.",
+   "clips": [
+    {
+     "id": "30243327",
+     "t": 0.3,
+     "cx": [
+      0.3,
+      0.3
+     ],
+     "cy": 0.7,
+     "z": [
+      1.75,
+      1.873
+     ],
+     "w": 1,
+     "g": 1
+    }
+   ],
+   "panel": {
+    "type": "steps",
+    "title": "DOES IT COUNT?",
+    "items": [
+     [
+      "✓",
+      "Surprise snow, ice, fog, or an|unusual traffic condition"
+     ],
+     [
+      "X",
+      "Storm you knew, or should have|known about, before you left"
+     ],
+     [
+      "X",
+      "Knew before you started? A|30-minute break won't change that"
+     ]
+    ],
+    "at": [
+     0,
+     "s2",
+     "s2+2.0"
+    ]
+   },
+   "src": "Source: 49 CFR 395.1(b)(1), 395.2; FMCSA HOS FAQ 11, 13, 15",
+   "gap": 0.18
+  },
+  {
+   "say": "Use it only to finish your run or reach a safe place. One hour lost means *one* extra hour.",
+   "clips": [
+    {
+     "id": "31885438",
+     "t": 5,
+     "cx": [
+      0.85,
+      0.85
+     ],
+     "cy": 0.65,
+     "z": [
+      1.75,
+      1.873
+     ],
+     "w": 1,
+     "g": 1
+    }
+   ],
+   "panel": {
+    "type": "big",
+    "title": "LOST 1 HOUR TO THE STORM?",
+    "num": "+1 hour",
+    "label": "Only to finish the run or reach a safe place.|Max 2. No extra 60/70 hours."
+   },
+   "src": "Source: 49 CFR 395.1(b)(1), 395.2; FMCSA HOS FAQ 11, 13, 15",
+   "gap": 0.18
+  },
+  {
+   "say": "Then add a note in your {E L D|ELD}: where, when, and what stopped you.",
+   "clips": [
+    {
+     "id": "5043945",
+     "t": 1,
+     "cx": [
+      0.6,
+      0.6
+     ],
+     "cy": 0.5,
+     "z": [
+      1.15,
+      1.23
+     ],
+     "w": 1,
+     "g": 1
+    }
+   ],
+   "panel": {
+    "type": "card",
+    "title": "ADD AN ELD NOTE (REQUIRED)",
+    "rows": [
+     [
+      "Rule",
+      "Adverse driving conditions"
+     ],
+     [
+      "Where",
+      "I-80, mile 310"
+     ],
+     [
+      "When",
+      "2:10 PM to 3:10 PM"
+     ],
+     [
+      "What",
+      "Sudden snow, lanes closed"
+     ]
+    ]
+   },
+   "src": "Source: 49 CFR 395.1(b)(1), 395.2; FMCSA HOS FAQ 11, 13, 15",
+   "gap": 0.18
+  },
+  {
+   "say": "*Save* this for your next storm.",
+   "clips": [
+    {
+     "id": "35064512",
+     "t": 30,
+     "cx": [
+      0.5,
+      0.5
+     ],
+     "cy": 0.43,
+     "z": [
+      1.0,
+      1.07
+     ],
+     "w": 1,
+     "g": 1.8
+    }
+   ],
+   "panel": {
+    "type": "steps",
+    "title": "SAVE THIS",
+    "items": [
+     [
+      "1",
+      "Could not reasonably have known"
+     ],
+     [
+      "2",
+      "Up to 13 driving, 16 window"
+     ],
+     [
+      "3",
+      "Only to finish or reach safety"
+     ],
+     [
+      "4",
+      "Add an ELD note"
+     ]
+    ],
+    "at": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "src": "Source: 49 CFR 395.1(b)(1), 395.2; FMCSA HOS FAQ 11, 13, 15",
+   "gap": 0.18
+  }
+ ]
+}

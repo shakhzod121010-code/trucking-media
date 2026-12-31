@@ -27,7 +27,7 @@ for L in spec["lines"]:
         words=[w.split("|")[0].replace("~","\u00a0")+(w[-1] if "|" in w and w[-1] in ",.!?:" and w.split("|")[0][-1]!=w[-1] else "") for w in toks]; cost=[len(t.split("|")[-1].strip("*.,!?"))+2+(4 if t[-1] in ",;:" else 0) for t in toks]
         for i,w in enumerate(words):
             ch.append(w); u+=cost[i]/sum(cost)*n/SR
-            if len(" ".join(ch).replace("*",""))>=20 or w[-1] in ",.!?:" or i==len(words)-1: caps.append([cs,u,ch]); ch=[]; cs=u
+            if (len(" ".join(ch).replace("*",""))>=20 and not (i+1<len(words) and words[i+1][-1] in ",.!?:")) or w[-1] in ",.!?:" or i==len(words)-1: caps.append([cs,u,ch]); ch=[]; cs=u
         T+=n/SR+.14
     T+=L.get("gap",.18); sc.append([t0,T,L])
 DUR=T+spec.get("tail",1.1); sc[-1][1]=DUR
@@ -59,7 +59,7 @@ def P_steps(p,u,s):        # items [[number,text],...], on = index lit now, done
         lit=(i==on) or on==-1; y=84+i*h; x=int(40*(1-a)); bg=mix(BG,(44,53,74) if i==on else CARD,a); d.rounded_rectangle((44+x,y,1036+x,y+h-14),22,fill=bg)
         if i==on: d.rounded_rectangle((44+x,y,56+x,y+h-14),6,fill=AC)
         cy=y+(h-14)/2; col=mix(bg,AC if lit else MU,a); d.ellipse((82+x,cy-32,146+x,cy+32),fill=col); d.text((114+x,cy),str(num),font=F("Black",40),fill=BG,anchor="mm")
-        ls=tx.split("|"); f=min((fit(l,"SemiBold",44,840) for l in ls),key=lambda q:q.size); [d.text((176+x,cy+(j-(len(ls)-1)/2)*f.size*1.18),l,font=f,fill=mix(bg,TX if lit else MU,a),anchor="lm") for j,l in enumerate(ls)]
+        ls=tx.split("|"); f=min((fit(l,"SemiBold",44,840) for l in ls),key=lambda q:q.size); f=F("SemiBold",min(f.size,int((h-24)/(len(ls)*1.18)))); [d.text((176+x,cy+(j-(len(ls)-1)/2)*f.size*1.18),l,font=f,fill=mix(bg,TX if lit else MU,a),anchor="lm") for j,l in enumerate(ls)]
     return im
 def P_big(p,u,s):          # one number with a label; bar = share 0-1
     im,d=base(); title(d,p.get("title","")); a=ease(u,p.get("t",0),.3); f=fit(p["num"],"Black",230,940); d.text((60,230),p["num"],font=f,fill=mix(BG,tuple(p.get("col",AC)),a),anchor="lm")
@@ -177,6 +177,44 @@ def P_alert(p,u,s):        # big headline + an incoming (grey, left) message mar
     d.rounded_rectangle((44,y,960,y+h),36,fill=(228,231,236)); d.polygon([(80,y+h-46),(20,y+h),(120,y+h-6)],fill=(228,231,236))
     for j,l in enumerate(ls): d.text((84,y+54+j*58),l,font=fit(l,"SemiBold",44,840),fill=(28,32,44),anchor="lm")
     d.text((60,y+h+44),p["foot"],font=F("Medium",34),fill=MU,anchor="lm"); return im
+def P_road(p,u,s):         # warning triangles seen from above; mode two|div|hill, tri = [[x,label,t]] (x in panel px, not to scale)
+    im,d=base(); title(d,p["title"]); m=p.get("mode","two"); tx0,tx1=p.get("truck",[620,900])
+    d.rectangle((0,150,W,330),fill=(52,58,70)); d.rectangle((0,330,W,430),fill=(78,74,66)); d.line((0,330,W,330),fill=TX,width=6)
+    for x in range(20,W,110): d.line((x,240,x+60,240),fill=(200,200,205) if m=="div" else (255,196,40),width=8)
+    d.text((40,190),"TRAFFIC IN YOUR LANE  \u2192",font=F("Bold",30),fill=MU,anchor="lm")
+    if m=="hill": d.polygon([(40,150),(200,82),(360,150)],fill=(96,120,92)); d.text((200,130),"HILL / CURVE",font=F("Bold",30),fill=TX,anchor="mm")
+    d.rounded_rectangle((tx0,345,tx1-80,410),8,fill=(225,228,235)); d.rounded_rectangle((tx1-72,345,tx1,410),16,fill=AC); d.text(((tx0+tx1-80)/2,378),"YOUR TRUCK",font=fit("YOUR TRUCK","Black",34,tx1-tx0-96),fill=BG,anchor="mm")
+    if u>0 and int(u*3)%2==0: [d.ellipse((x-9,y-9,x+9,y+9),fill=(255,150,20)) for x in (tx0,tx1) for y in (345,410)]
+    for x,y in p.get("grey",[]): d.polygon([(x,y-34),(x-34,y+26),(x+34,y+26)],fill=(120,126,138))
+    for x,lab,t_,y in p["tri"]:
+        a=ease(u,t_,.3)
+        if a<=0: continue
+        r=34*(1+.6*(1-a)); d.polygon([(x,y-r),(x-r,y+r*.75),(x+r,y+r*.75)],fill=RED); d.polygon([(x,y-r*.4),(x-r*.42,y+r*.42),(x+r*.42,y+r*.42)],fill=(255,235,230))
+        f=F("Black",44); w=f.getlength(lab)/2+18; lx=min(max(x,w+10),W-w-10); ly=236 if y<330 else 476; d.rounded_rectangle((lx-w,ly-32,lx+w,ly+32),14,fill=mix(BG,AC,a)); d.text((lx,ly),lab,font=f,fill=BG,anchor="mm")
+        if y>=330: d.line((x,y+30,lx,444),fill=mix(BG,AC,a),width=4)
+    a=ease(u,p.get("ft",.8)); d.text((540,556),p["foot"],font=fit(p["foot"],"Bold",40,980),fill=mix(BG,TX,a),anchor="mm"); return im
+def P_carry(p,u,s):        # driver walks back holding the triangle toward oncoming traffic
+    im,d=base(); title(d,p["title"]); d.rectangle((0,400,W,430),fill=(78,74,66))
+    d.rounded_rectangle((40,190,250,370),18,fill=(150,160,180)); d.rounded_rectangle((180,210,244,285),10,fill=BG); [d.ellipse((x-34,340,x+34,408),fill=(40,44,56),outline=TX,width=5) for x in (90,200)]
+    d.polygon([(290,252),(360,280),(290,308)],fill=TX); d.text((145,150),"ONCOMING",font=F("Bold",34),fill=MU,anchor="mm")
+    y=270; d.polygon([(560,y-86),(484,y+50),(636,y+50)],fill=RED); d.polygon([(560,y-36),(524,y+26),(596,y+26)],fill=(255,235,230))
+    d.ellipse((730,130,810,210),fill=(236,200,170)); d.rounded_rectangle((726,215,814,330),24,fill=(190,230,40)); d.line((726,292,814,292),fill=TX,width=10); d.line((740,240,640,270),fill=(190,230,40),width=26)
+    d.line((750,325,725,400),fill=(70,90,130),width=30); d.line((790,325,820,400),fill=(70,90,130),width=30)
+    d.text((880,150),"YOU",font=F("Bold",34),fill=MU,anchor="mm"); a=ease(u,p.get("t",.8))
+    [d.text((540,480+j*62),l,font=fit(l,"Bold",50,980),fill=mix(BG,TX,a),anchor="mm") for j,l in enumerate(p["foot"].split("|"))]; return im
+def P_tread(p,u,s):        # tire tread cross-section: grooves with a depth arrow and a wear bar that must not be measured
+    im,d=base(); title(d,p["title"]); R=(62,66,76); top,bot=190,330
+    d.rounded_rectangle((40,top,1040,460),18,fill=R)
+    for x in (250,700,920): d.rectangle((x-55,top,x+55,bot),fill=BG)
+    d.rectangle((645,bot-34,755,bot),fill=(105,110,124))
+    a=ease(u,p.get("t",.4))
+    if a>0:
+        x=250; y1=top+(bot-top)*a; d.line((x,top,x,y1),fill=AC,width=12); d.polygon([(x-20,y1-26),(x+20,y1-26),(x,y1)],fill=AC); d.line((x-55,top,x+55,top),fill=AC,width=6)
+        d.text((250,130),"MEASURE HERE",font=F("Black",40),fill=mix(BG,AC,a),anchor="mm"); d.text((250,386),"major groove",font=F("Bold",36),fill=mix(R,TX,a),anchor="mm")
+    a=ease(u,p.get("tb",1.6))
+    if a>0:
+        x,y=700,bot-70; [d.line((x-34,y+k*34,x+34,y-k*34),fill=RED,width=14) for k in (1,-1)]; d.text((730,130),"NOT ON THE BAR",font=F("Black",40),fill=mix(BG,RED,a),anchor="mm"); d.text((700,386),"tie bar",font=F("Bold",36),fill=mix(R,TX,a),anchor="mm")
+    d.text((540,530),p["foot"],font=fit(p["foot"],"Bold",44,980),fill=TX,anchor="mm"); return im
 PAN={k_[2:]:v for k_,v in list(globals().items()) if k_.startswith("P_")}
 def tr(o,s):               # "s2" or "s2+0.5" in any time field = start of sentence 2 of the line
     if isinstance(o,str) and re.fullmatch(r"s\d+([+-][\d.]+)?",o): m=re.match(r"s(\d+)(.*)",o); return s[min(int(m[1])-1,len(s)-1)]+float(m[2] or 0)
@@ -205,7 +243,7 @@ def cap(ws):
 CP=[(a,b,cap(c)) for a,b,c in caps]
 frame0=Image.new("RGB",(W,H),BG); d=ImageDraw.Draw(frame0); d.text((540,1622),"@trucking_news_today",font=F("SemiBold",32),fill=MU,anchor="mm"); base0=np.asarray(frame0)
 tf=F("Black",38); tw=int(tf.getlength(spec["tag"]))+56; tag=Image.new("RGB",(tw,68),AC); ImageDraw.Draw(tag).text((tw/2,34),spec["tag"],font=tf,fill=BG,anchor="mm"); tag=np.asarray(tag)
-def src(s): im=Image.new("RGB",(W,46),BG); ImageDraw.Draw(im).text((540,23),s,font=fit(s,"Medium",30,1000),fill=MU,anchor="mm"); return np.asarray(im)
+def src(s): im=Image.new("RGB",(W,46),BG); ImageDraw.Draw(im).text((540,23),s,font=fit(s,"Medium",34,1000),fill=MU,anchor="mm"); return np.asarray(im)
 enc=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i",f"/tmp/uv{tg}.wav","-i",f"/tmp/ub{tg}.wav","-filter_complex","[1:a]highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=1.6[v];[v][2:a]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]","-map","0:v","-map","[a]","-c:v","libx264","-preset","veryfast","-crf","20","-maxrate","8M","-bufsize","16M","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart","-t",f"{DUR:.3f}",OUT],stdin=subprocess.PIPE)
 sh=[]
 for a,b,L in sc:

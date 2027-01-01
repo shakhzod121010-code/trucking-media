@@ -12,6 +12,13 @@ Owner: "Stop posting videos like that. This is not good video for truck drivers.
 - 30-45 seconds. Give each video of a day its own accent colour, topic group and panel mix. US trucks only: the blue cab-over in Pexels 66850xx is European, show only its cab interior or the mechanic, never its front.
 - Already made on 2026-12-29, do not repeat for 60 days: paper medical card, brake stroke, cost per mile / break-even rate, detention pay, IFTA renewal, revoked ELDs.
 
+### Tags, search and views (owner's request 2027-01-01: fitting tags on every video, more and better views)
+- Exactly 5 hashtags, at the end of the caption (Instagram's limit is 5; never more, never extra tags in a comment). Order: 2 for the exact topic (#personalconveyance, #dataqs, #detentionpay, #form2290, #splitsleeper), 2 for the theme (#hoursofservice, #dotinspection, #freightbroker, #truckmaintenance, #iftafuel), 1 for the people (#truckdriver, #owneroperator, #cdldriver, #dispatcher). Each tag must fit what the video shows. No #fyp, #viral, #explore, #reels, #trending. Do not use the same five on two videos in a row.
+- Search words do more than tags: put the exact phrase a driver would type (for example "split sleeper berth") in the first 80 characters of the caption, in the spoken first line and in the on-screen title.
+- First 3 seconds: the hook is readable at once, with the number or risk in large text, over a bright, moving, close truck shot. The first frame is also the cover in the profile, so it must explain the topic alone.
+- Aim for 25-35 seconds. Change the picture every 2-4 seconds. Cut every line that repeats another one; viewers who watch to the end count most.
+- Give a reason to send it: name who needs it ("Send this to a new owner-operator") and, when natural, one real question that drivers can answer from experience. No begging for likes.
+
 ### Owner confirmed the model (2026-12-29)
 "If videos like these are posted it is better. Think this way, and post videos like these every day." The model is the six Reels of 2026-12-29 (IFTA, medical card, revoked ELDs, break-even, brakes, detention). Every daily run makes this kind, nothing else.
 ### How to think of a topic

@@ -96,6 +96,7 @@ def P_card(p,u,s):         # mock paper document with a stamp
     for i,(l,v,*t_) in enumerate(p["rows"]):
         if t_ and u<t_[0]: continue
         y=166+i*p.get("rh",76); d.text((130,y),l,font=F("Medium",32),fill=(74,78,88),anchor="lm"); d.text((470,y),v,font=fit(v,"SemiBold",36,500),fill=(40,44,56),anchor="lm")
+        if p.get("ring")==i and u>=p.get("t",1): w_=fit(v,"SemiBold",36,500).getlength(v); d.ellipse((440,y-36,500+w_,y+36),outline=(214,40,32),width=7)
     d.text((130,PH-62),p.get("note","EXAMPLE"),font=F("Bold",28),fill=(112,110,102),anchor="lm"); a=ease(u,p.get("t",1),.18) if p.get("stamp") else 0
     if a>0:
         f=fit(p["stamp"],"Black",84,760); w=int(f.getlength(p["stamp"]))+80; st=Image.new("RGBA",(w,150),(0,0,0,0)); q=ImageDraw.Draw(st); q.rounded_rectangle((5,5,w-6,144),18,fill=(240,238,228,215),outline=(214,40,32,255),width=10); q.text((w/2,75),p["stamp"],font=f,fill=(214,40,32,255),anchor="mm"); z=1+.5*(1-a); st=st.resize((int(w*z),int(150*z))).rotate(9,expand=True,resample=Image.BICUBIC); im.paste(st,(540-st.width//2,p.get("sy",330)-st.height//2),st)
@@ -243,7 +244,7 @@ def cap(ws):
 CP=[(a,b,cap(c)) for a,b,c in caps]
 frame0=Image.new("RGB",(W,H),BG); d=ImageDraw.Draw(frame0); d.text((540,1622),"@trucking_news_today",font=F("SemiBold",32),fill=MU,anchor="mm"); base0=np.asarray(frame0)
 tf=F("Black",38); tw=int(tf.getlength(spec["tag"]))+56; tag=Image.new("RGB",(tw,68),AC); ImageDraw.Draw(tag).text((tw/2,34),spec["tag"],font=tf,fill=BG,anchor="mm"); tag=np.asarray(tag)
-def src(s): im=Image.new("RGB",(W,46),BG); ImageDraw.Draw(im).text((540,23),s,font=fit(s,"Medium",34,1000),fill=MU,anchor="mm"); return np.asarray(im)
+def src(s): im=Image.new("RGB",(W,46),BG); ImageDraw.Draw(im).text((540,23),s,font=fit(s,"Medium",36,1000),fill=(200,208,222),anchor="mm"); return np.asarray(im)
 enc=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i",f"/tmp/uv{tg}.wav","-i",f"/tmp/ub{tg}.wav","-filter_complex","[1:a]highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=1.6[v];[v][2:a]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]","-map","0:v","-map","[a]","-c:v","libx264","-preset","veryfast","-crf","20","-maxrate","8M","-bufsize","16M","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart","-t",f"{DUR:.3f}",OUT],stdin=subprocess.PIPE)
 sh=[]
 for a,b,L in sc:

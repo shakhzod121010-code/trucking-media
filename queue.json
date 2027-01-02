@@ -1,0 +1,35 @@
+{
+ "items": [
+  {
+   "file": "flatbed-straps.mp4",
+   "topic": "Flatbed load securement: working load limit, tie-down count, recheck intervals",
+   "kind": "equipment / inspection",
+   "caption": "Flatbed tie-down rules, so your load does not get written up.\n\n1. Counted working load limit: at least half the cargo weight\n2. Over the load to the other side counts 100%, trailer to load or back to same side 50%\n3. Enough tie-downs for the length and weight\n4. Recheck by 50 miles, then at duty change, 3 hours or 150 miles, whichever first\nCut or damaged strap: replace it. Heavy equipment, coils, logs and lumber have extra rules.\n\nSource: 49 CFR 393.104, 393.106, 393.110, 392.9. General information.\nSave this before your next flatbed load.\n\n#loadsecurement #tiedowns #flatbed #dotinspection #truckdriver",
+   "source": "https://www.law.cornell.edu/cfr/text/49/393.106 ; https://www.law.cornell.edu/cfr/text/49/393.110 ; https://www.law.cornell.edu/cfr/text/49/393.104 ; https://www.law.cornell.edu/cfr/text/49/392.9",
+   "clips": "20654633 3055764",
+   "scores": "useful 9, correct 9, clear 8, first2s 8, match 8, captions 9",
+   "expires": null
+  },
+  {
+   "file": "eld-malfunction.mp4",
+   "topic": "ELD malfunction: driver steps, carrier repair deadline, in-cab ELD packet",
+   "kind": "hours / ELD",
+   "caption": "ELD malfunction: what a driver has to do, so a dead device does not turn into a log violation.\n\n1. Written notice to your carrier within 24 hours\n2. Paper logs for today and the last 7 days, unless you have them or can pull them from the ELD\n3. Stay on paper until it is fixed\nCarrier: repair or replace within 8 days unless FMCSA grants more time\nIn the truck: data transfer instructions, malfunction instructions, 8 days of blank log grids\n\nSource: 49 CFR 395.34 and 395.22(h). General information.\nSave this and check your truck today.\n\n#eldmalfunction #paperlogs #hoursofservice #dotinspection #cdldriver",
+   "source": "https://www.law.cornell.edu/cfr/text/49/395.34 ; https://www.law.cornell.edu/cfr/text/49/395.22",
+   "clips": "3010434 5054376 3602483",
+   "scores": "useful 9, correct 9, clear 9, first2s 8, match 8, captions 9",
+   "expires": null
+  },
+  {
+   "file": "driver-coercion.mp4",
+   "topic": "Driver coercion: pushed to break hours rules, 90-day FMCSA complaint, OSHA 180 days",
+   "kind": "driver rights",
+   "benefit": "After this video, a driver will refuse in writing, keep proof and know the 90-day and 180-day filing limits, which protects their CDL record and job.",
+   "caption": "Driver coercion: pushed to drive past your hours? What to do, step by step.\n\n1. Say no and name the rule it would break. A text leaves a record\n2. Keep ELD messages, texts, emails, names and dates\n3. Signed complaint to the FMCSA Complaint Center within 90 days: complaint.fmcsa.dot.gov, 888-368-7238\n4. Punished by your carrier? OSHA within 180 days: 800-321-OSHA\n\nSource: FMCSA coercion FAQs, 49 CFR 390.6, OSHA STAA fact sheet. General information, not legal advice.\nSend this to a driver.\n\n#drivercoercion #forceddispatch #hoursofservice #driverrights #cdldriver",
+   "source": "https://www.fmcsa.dot.gov/regulations/faqs-prohibited-coercion-cmv-drivers ; https://www.law.cornell.edu/cfr/text/49/390.6 ; https://osha.gov/Publications/OSHA-factsheet-whistleblower-trans-sector.pdf ; https://www.thetrucker.com/trucking-news/truck-driving-jobs-news/safety-concerns-fraud-or-misconduct-fmcsa-gives-truckers-more-ways-to-speak-up",
+   "clips": "33870727",
+   "scores": "useful 9, correct 9, clear 9, first2s 8, match 8, captions 8",
+   "expires": null
+  }
+ ]
+}

@@ -52,7 +52,7 @@ def ease(u,t,d=.22): x=min(1,max(0,(u-t)/d)); return 1-(1-x)**3
 def mix(a,b,x): return tuple(int(p+(q-p)*x) for p,q in zip(a,b))
 def title(d,s,y=44): d.text((60,y),s,font=fit(s,"Bold",44,960),fill=MU,anchor="lm")
 def P_steps(p,u,s):        # items [[number,text],...], on = index lit now, done = how many earlier ones ticked; at = appear times
-    im,d=base(); title(d,p["title"]); n_=len(p["items"]); h=min(150,(PH-90)//n_); at=p.get("at",[0]*n_); on=p.get("on",-1)
+    im,d=base(); title(d,p["title"]); n_=len(p["items"]); h=p.get("h",min(150,(PH-90)//n_)); at=p.get("at",[0]*n_); on=p.get("on",-1)
     for i,(num,tx) in enumerate(p["items"]):
         a=ease(u,at[i]); 
         if a<=0: continue
@@ -97,7 +97,7 @@ def P_card(p,u,s):         # mock paper document with a stamp
         if t_ and u<t_[0]: continue
         y=166+i*p.get("rh",76); d.text((130,y),l,font=F("Medium",32),fill=(74,78,88),anchor="lm"); d.text((470,y),v,font=fit(v,"SemiBold",36,500),fill=(40,44,56),anchor="lm")
         if p.get("ring")==i and u>=p.get("t",1): w_=fit(v,"SemiBold",36,500).getlength(v); d.ellipse((440,y-36,500+w_,y+36),outline=(214,40,32),width=7)
-    d.text((130,PH-62),p.get("note","EXAMPLE"),font=F("Bold",28),fill=(112,110,102),anchor="lm"); a=ease(u,p.get("t",1),.18) if p.get("stamp") else 0
+    d.text((130,PH-62),p.get("note","EXAMPLE"),font=F("Bold",p.get("nf",28)),fill=(30,34,46) if p.get("nf") else (112,110,102),anchor="lm"); a=ease(u,p.get("t",1),.18) if p.get("stamp") else 0
     if a>0:
         f=fit(p["stamp"],"Black",84,760); w=int(f.getlength(p["stamp"]))+80; st=Image.new("RGBA",(w,150),(0,0,0,0)); q=ImageDraw.Draw(st); q.rounded_rectangle((5,5,w-6,144),18,fill=(240,238,228,215),outline=(214,40,32,255),width=10); q.text((w/2,75),p["stamp"],font=f,fill=(214,40,32,255),anchor="mm"); z=1+.5*(1-a); st=st.resize((int(w*z),int(150*z))).rotate(9,expand=True,resample=Image.BICUBIC); im.paste(st,(540-st.width//2,p.get("sy",330)-st.height//2),st)
     return im

@@ -32,7 +32,7 @@ for L in spec["lines"]:
     T+=L.get("gap",.18); sc.append([t0,T,L])
 DUR=T+spec.get("tail",1.1); sc[-1][1]=DUR
 for a,b in zip(caps,caps[1:]): a[1]=b[0] if b[0]-a[1]<.45 else a[1]+.3
-caps[-1][1]=min(DUR,caps[-1][1]+.7); print("duration",round(DUR,2)); [print(f"{a:5.2f}-{b:5.2f} {L['say'][:70]}") for a,b,L in sc]
+caps[0][0]=0; caps[-1][1]=min(DUR,caps[-1][1]+.7); print("duration",round(DUR,2)); [print(f"{a:5.2f}-{b:5.2f} {L['say'][:70]}") for a,b,L in sc]
 # ---- sound: quiet steady bed, a tick when a step appears
 n=int(DUR*SR); vo=np.zeros(n); rng=np.random.default_rng(3); ky=spec.get("key",0); hz=lambda m:440*2**((m+ky-69)/12); ar=lambda l:np.arange(int(l*SR))/SR
 for t,a in voice: i=int(t*SR); a=a[:n-i]; vo[i:i+len(a)]+=a
@@ -68,7 +68,7 @@ def P_big(p,u,s):          # one number with a label; bar = share 0-1
 def P_table(p,u,s):        # head [..], rows [[..]], on = lit row(s) with times
     im,d=base(); title(d,p["title"]); xs=p.get("xs",[60,470,770]); [d.text((x,106),h_,font=F("Bold",36),fill=AC,anchor="lm") for x,h_ in zip(xs,p["head"])]; h=min(130,(PH-150)//len(p["rows"]))
     for i,r in enumerate(p["rows"]):
-        a=ease(u,p.get("at",[0]*9)[i]); y=140+i*h; d.rounded_rectangle((40,y,1040,y+h-12),18,fill=mix(CARD,(52,62,86),a)); [d.text((x,y+(h-12)/2),c,font=fit(c,"Black" if j else "SemiBold",62 if j else 46,390 if j==0 else 280),fill=mix(MU,TX if j==0 else RED if c.startswith(('Lose','OUT')) else AC,a),anchor="lm") for j,(x,c) in enumerate(zip(xs,r))]
+        a=ease(u,p.get("at",[0]*9)[i]); y=140+i*h; d.rounded_rectangle((40,y,1040,y+h-12),18,fill=mix(CARD,(52,62,86),a)); [d.text((x,y+(h-12)/2),c,font=fit(c,"Black" if j else "SemiBold",62 if j else 46,p.get("w0",390) if j==0 else 280),fill=mix(MU,TX if j==0 else RED if c.startswith(('Lose','OUT')) else AC,a),anchor="lm") for j,(x,c) in enumerate(zip(xs,r))]
     if p.get("foot"): d.text((60,140+len(p["rows"])*h+44),p["foot"],font=fit(p["foot"],"Bold",44,960),fill=TX,anchor="lm")
     return im
 def P_calc(p,u,s):         # rows [[label,value,time]], total [label,value,time]
@@ -216,6 +216,23 @@ def P_tread(p,u,s):        # tire tread cross-section: grooves with a depth arro
     if a>0:
         x,y=700,bot-70; [d.line((x-34,y+k*34,x+34,y-k*34),fill=RED,width=14) for k in (1,-1)]; d.text((730,130),"NOT ON THE BAR",font=F("Black",40),fill=mix(BG,RED,a),anchor="mm"); d.text((700,386),"tie bar",font=F("Bold",36),fill=mix(R,TX,a),anchor="mm")
     d.text((540,530),p["foot"],font=fit(p["foot"],"Bold",44,980),fill=TX,anchor="mm"); return im
+def P_straps(p,u,s):       # rear view of a flatbed: strap over to the other side counts 100%, the two other routes count 50%
+    im,d=base(); title(d,p["title"])
+    cases=[("100%",["Over, to the","other side"],p.get("t1",.3)),("50%",["Trailer to an","anchor on load"],p.get("t2",1.5)),("50%",["Over, back to","the same side"],p.get("t3",2.2))]
+    for k_,(pct,cap_,t_) in enumerate(cases):
+        a=ease(u,t_,.35); x=30+k_*345
+        if a<=0: continue
+        d.rounded_rectangle((x,80,x+330,590),24,fill=mix(BG,CARD,a)); deck=330; c=x+165; col=mix(CARD,AC,a)
+        d.rectangle((c-70,200,c+70,deck),fill=(72,112,92),outline=TX,width=3)
+        d.rectangle((c-135,deck,c+135,deck+24),fill=(150,160,180))
+        for wx in (-125,-85,50,90): d.rounded_rectangle((c+wx,deck+30,c+wx+35,deck+100),8,fill=(80,88,106),outline=MU,width=2)
+        if k_==0: d.line([(c-128,deck),(c-72,196),(c+72,196),(c+128,deck)],fill=col,width=12,joint="curve")
+        elif k_==1: d.line((c-128,deck,c-68,240),fill=col,width=12); d.ellipse((c-82,226,c-54,254),fill=TX)
+        else: d.line([(c-132,deck),(c-72,196),(c+72,196),(c+76,226),(c-66,216),(c-104,deck)],fill=col,width=10,joint="curve")
+        d.text((c-105,456),"L",font=F("Bold",32),fill=MU,anchor="mm"); d.text((c+105,456),"R",font=F("Bold",32),fill=MU,anchor="mm")
+        d.text((c,135),pct,font=F("Black",70),fill=mix(BG,AC,a),anchor="mm")
+        [d.text((c,506+j*44),l,font=fit(l,"SemiBold",34,306),fill=mix(BG,TX,a),anchor="mm") for j,l in enumerate(cap_)]
+    return im
 PAN={k_[2:]:v for k_,v in list(globals().items()) if k_.startswith("P_")}
 def tr(o,s):               # "s2" or "s2+0.5" in any time field = start of sentence 2 of the line
     if isinstance(o,str) and re.fullmatch(r"s\d+([+-][\d.]+)?",o): m=re.match(r"s(\d+)(.*)",o); return s[min(int(m[1])-1,len(s)-1)]+float(m[2] or 0)
@@ -258,6 +275,7 @@ for i in range(int(DUR*FPS)):
         cur=j; clip=Clip(sh[j][2],sh[j][1]-sh[j][0])
     e=next((x for x,s_ in enumerate(sc) if t<s_[1]),len(sc)-1); a,b,L=sc[e]; im=base0.copy(); im[:FT]=clip.frame(min(1,(t-sh[j][0])/(sh[j][1]-sh[j][0]))); im[FT-6:FT]=AC; im[120:188,44:44+tw]=tag
     im[FT:FT+BAND]=next((q_ for ca,cb,q_ in CP if ca<=t<cb),base0[:BAND]); u=t-a+(1 if i<3 and e==0 else 0); im[PY:PY+PH]=np.asarray(PAN[L["panel"]["type"]](L["panel"],u,L["_s"])); im[1548:1594]=SC[e]
+    if clip.c.get("label"): q_=src(clip.c["label"]); im[FT-70:FT-24,620:1040]=q_[:,330:750]
     if DUR-t<.3: im=(im*((DUR-t)/.3)).astype(np.uint8)
     enc.stdin.write(im.tobytes())
 clip.p.kill(); clip.bad>2 and print("WARNING clip too short",clip.c["id"],clip.bad); enc.stdin.close(); assert enc.wait()==0; print("ok",OUT)
